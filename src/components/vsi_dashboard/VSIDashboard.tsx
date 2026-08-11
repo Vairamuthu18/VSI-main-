@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Image from 'next/image';
 import {
   Sparkles,
   BarChart3,
@@ -47,7 +48,7 @@ export const VSIDashboard: React.FC<VSIDashboardProps> = ({ user, onLogout }) =>
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-[0_0_15px_rgba(234,179,8,0.3)] border border-amber-300/40 p-0.5 overflow-hidden">
-              <img
+              <Image
                 src={vgLogo}
                 alt="VG Logo"
                 className="w-full h-full object-cover rounded-full"
@@ -115,7 +116,7 @@ export const VSIDashboard: React.FC<VSIDashboardProps> = ({ user, onLogout }) =>
           {/* User info badge */}
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-red-600 to-red-400 flex items-center justify-center font-bold text-xs text-white shadow-md">
-              {user.name.charAt(0)}
+              {(user.name || user.email || 'U').charAt(0)}
             </div>
             <div className="hidden sm:flex flex-col">
               <span className="text-xs font-bold text-white leading-tight">{user.name}</span>

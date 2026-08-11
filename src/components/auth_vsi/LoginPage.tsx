@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BackgroundGrid } from '../common/BackgroundGrid';
+import { BackgroundGrid } from '../common_vsi/BackgroundGrid';
 import { BrandHeader } from './BrandHeader';
 import { PillBadge } from './PillBadge';
 import { MainHeadline } from './MainHeadline';
@@ -8,7 +8,7 @@ import { StatsCard } from './StatsCard';
 import { LoginCard } from './LoginCard';
 import { ForgotPasswordModal } from './ForgotPasswordModal';
 import { SignUpModal } from './SignUpModal';
-import { Toast } from '../common/Toast';
+import { Toast } from '../common_vsi/Toast';
 import type { ToastMessage, UserProfile } from '../../types';
 
 interface LoginPageProps {
