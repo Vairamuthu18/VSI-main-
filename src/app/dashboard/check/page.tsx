@@ -137,47 +137,47 @@ export default function QuickCheckPage() {
  const gapStyle = gap ? getGapStyle(gap.label) : null;
 
   return (
-    <div className="min-h-[calc(100vh-60px)] bg-[#080707] p-3 sm:p-6 font-sans text-white">
-      <div className="max-w-[1400px] mx-auto bg-[#100C0C] rounded-2xl p-6 lg:p-8 shadow-[0_8px_30px_rgba(0,0,0,0.8)] border border-[rgba(255,255,255,0.10)] min-h-[calc(100vh-108px)]">
+    <div className="min-h-[calc(100vh-60px)] bg-background p-3 sm:p-6 font-sans text-foreground transition-colors">
+      <div className="max-w-[1400px] mx-auto bg-card rounded-2xl p-6 lg:p-8 shadow-sm border border-border min-h-[calc(100vh-108px)] transition-colors">
 
         {/* Page title */}
         <div className="flex items-center gap-3.5 mb-8">
-          <div className="w-10 h-10 rounded-xl bg-[#250B0B] border border-[#FF2D2D]/40 flex items-center justify-center shadow-[0_0_15px_rgba(255,45,45,0.25)]">
+          <div className="w-10 h-10 rounded-xl bg-burgundy border border-[#FF2D2D]/40 flex items-center justify-center shadow-xs">
             <Search className="w-5 h-5 text-[#FF2D2D]" />
           </div>
           <div>
-            <h1 className="text-2xl font-extrabold text-white tracking-tight">Quick Diagnostics & Keyword Intelligence</h1>
-            <p className="text-xs text-[#A1A1AA] mt-0.5 font-medium">Check search rank & AI Mode visibility for any keyword</p>
+            <h1 className="text-2xl font-extrabold text-foreground tracking-tight">Quick Diagnostics & Keyword Intelligence</h1>
+            <p className="text-xs text-muted-foreground mt-0.5 font-medium">Check search rank & AI Mode visibility for any keyword</p>
           </div>
         </div>
 
-        {/* Search form — dark card */}
-        <form onSubmit={handleSubmit} className="bg-[#0D0909] border border-[rgba(255,255,255,0.10)] rounded-xl p-6 mb-8 shadow-inner">
+        {/* Search form */}
+        <form onSubmit={handleSubmit} className="bg-muted-bg/60 border border-border rounded-xl p-6 mb-8 shadow-xs">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="block text-[11px] font-bold text-white mb-2 uppercase tracking-wider">Keyword</label>
+              <label className="block text-[11px] font-bold text-foreground mb-2 uppercase tracking-wider">Keyword</label>
               <input
                 type="text"
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
                 placeholder="e.g. best SEO agency dubai"
                 required
-                className="w-full bg-[#0E0A0A] border border-[rgba(255,255,255,0.12)] focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 rounded-lg px-4 py-3 text-sm text-white placeholder:text-[#71717A] focus:outline-none transition-all shadow-xs"
+                className="w-full bg-card border border-border focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-all shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-white mb-2 uppercase tracking-wider">Domain</label>
+              <label className="block text-[11px] font-bold text-foreground mb-2 uppercase tracking-wider">Domain</label>
               <input
                 type="text"
                 value={domain}
                 onChange={(e) => setDomain(e.target.value)}
                 placeholder="e.g. unitedseo.ae"
                 required
-                className={`w-full bg-[#0E0A0A] border rounded-lg px-4 py-3 text-sm text-white placeholder:text-[#71717A] focus:outline-none transition-all shadow-xs ${
+                className={`w-full bg-card border rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-all shadow-xs ${
                   domain.trim() && !normaliseDomain(domain)
                     ? "border-[#FF2D2D] focus:border-[#FF2D2D]"
-                    : "border-[rgba(255,255,255,0.12)] focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20"
+                    : "border-border focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20"
                 }`}
               />
               {domain.trim() && !normaliseDomain(domain) && (
@@ -186,25 +186,25 @@ export default function QuickCheckPage() {
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-white mb-2 uppercase tracking-wider">Brand Name</label>
+              <label className="block text-[11px] font-bold text-foreground mb-2 uppercase tracking-wider">Brand Name</label>
               <input
                 type="text"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 placeholder="e.g. United SEO"
-                className="w-full bg-[#0E0A0A] border border-[rgba(255,255,255,0.12)] focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 rounded-lg px-4 py-3 text-sm text-white placeholder:text-[#71717A] focus:outline-none transition-all shadow-xs"
+                className="w-full bg-card border border-border focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 rounded-lg px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none transition-all shadow-xs"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-white mb-2 uppercase tracking-wider">Location</label>
+              <label className="block text-[11px] font-bold text-foreground mb-2 uppercase tracking-wider">Location</label>
               <select
                 value={location}
                 onChange={(e) => setLocation(e.target.value as Location)}
-                className="w-full bg-[#0E0A0A] border border-[rgba(255,255,255,0.12)] focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 rounded-lg px-4 py-3 text-sm text-white focus:outline-none transition-all appearance-none font-medium"
+                className="w-full bg-card border border-border focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 rounded-lg px-4 py-3 text-sm text-foreground focus:outline-none transition-all appearance-none font-medium"
               >
                 {(Object.entries(LOCATIONS) as [Location, typeof LOCATIONS[Location]][]).map(([key, val]) => (
-                  <option key={key} value={key} className="bg-[#100C0C] text-white">{val.label}</option>
+                  <option key={key} value={key} className="bg-card text-foreground">{val.label}</option>
                 ))}
               </select>
             </div>
@@ -214,7 +214,7 @@ export default function QuickCheckPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 bg-[#FF2D2D] hover:bg-[#FF3B3B] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold h-[50px] px-8 rounded-lg shadow-[0_0_20px_rgba(255,45,45,0.35)] hover:shadow-[0_0_30px_rgba(255,45,45,0.55)] transition-all hover:-translate-y-0.5 cursor-pointer"
+              className="flex items-center gap-2 bg-[#FF2D2D] hover:bg-[#FF3B3B] disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold h-[50px] px-8 rounded-lg shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
             >
               {loading ? (
                 <><Loader2 className="w-4 h-4 animate-spin" /> Checking…</>
@@ -241,20 +241,20 @@ export default function QuickCheckPage() {
         {/* Empty state */}
         {!results && !loading && !error && (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <div className="w-16 h-16 rounded-2xl bg-[#151010] border border-[rgba(255,255,255,0.10)] flex items-center justify-center mb-4 shadow-lg">
-              <Search className="w-7 h-7 text-[#71717A]" />
+            <div className="w-16 h-16 rounded-2xl bg-muted-bg border border-border flex items-center justify-center mb-4 shadow-sm text-muted-foreground">
+              <Search className="w-7 h-7" />
             </div>
-            <p className="text-[#A1A1AA] text-sm font-medium">Enter a keyword and domain above to run live diagnostic & AI visibility check</p>
+            <p className="text-muted-foreground text-sm font-medium">Enter a keyword and domain above to run live diagnostic & AI visibility check</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10 w-full max-w-xl">
               {[
                 { icon: TrendingUp, label: "SERP Position", desc: "Where your client ranks on Google organic search" },
                 { icon: Zap, label: "AI Mode", desc: "Is the brand cited inside generated AI answers?" },
                 { icon: Globe, label: "Citations", desc: "Who is being cited instead as authority?" },
               ].map(({ icon: Icon, label, desc }) => (
-                <div key={label} className="bg-[#100C0C] border border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,45,45,0.35)] rounded-xl p-5 text-left transition-all hover:shadow-[0_0_20px_rgba(255,45,45,0.15)]">
+                <div key={label} className="bg-card border border-border hover:border-[#FF2D2D]/40 rounded-xl p-5 text-left transition-all hover:shadow-md">
                   <Icon className="w-5 h-5 text-[#FF2D2D] mb-3" />
-                  <p className="text-xs font-bold text-white mb-1">{label}</p>
-                  <p className="text-[11px] text-[#A1A1AA] leading-snug">{desc}</p>
+                  <p className="text-xs font-bold text-foreground mb-1">{label}</p>
+                  <p className="text-[11px] text-muted-foreground leading-snug">{desc}</p>
                 </div>
               ))}
             </div>
@@ -266,11 +266,11 @@ export default function QuickCheckPage() {
           <div className="space-y-6">
 
             {/* Gap classification banner */}
-            <div className={`rounded-xl border ${gapStyle.border} bg-[#100C0C] px-6 py-4 flex items-center gap-4 shadow-lg`}>
-              <div className={`w-3.5 h-3.5 rounded-full shrink-0 ${gapStyle.dot} shadow-[0_0_8px_currentColor]`} />
+            <div className={`rounded-xl border ${gapStyle.border} bg-card px-6 py-4 flex items-center gap-4 shadow-md`}>
+              <div className={`w-3.5 h-3.5 rounded-full shrink-0 ${gapStyle.dot} shadow-xs`} />
               <div>
-                <p className="text-base font-bold text-white">{gap.title}</p>
-                <p className="text-sm text-[#A1A1AA] mt-0.5">{gap.description}</p>
+                <p className="text-base font-bold text-foreground">{gap.title}</p>
+                <p className="text-sm text-muted-foreground mt-0.5">{gap.description}</p>
               </div>
               <span className={`ml-auto text-xs font-extrabold uppercase px-3.5 py-1 rounded-full border ${gapStyle.badge}`}>
                 {gap.label.replace(/_/g, " ")}
@@ -280,15 +280,15 @@ export default function QuickCheckPage() {
             {/* SERP + AIO side by side */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* SERP card */}
-              <div className="bg-[#100C0C] border border-[rgba(255,255,255,0.10)] rounded-xl p-6 space-y-4 shadow-md">
-                <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.06)] pb-3">
-                  <h3 className="text-xs font-bold text-[#A1A1AA] uppercase tracking-wider">Google Organic Ranking</h3>
+              <div className="bg-card border border-border rounded-xl p-6 space-y-4 shadow-sm">
+                <div className="flex items-center justify-between border-b border-border pb-3">
+                  <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">Google Organic Ranking</h3>
                   <TrendingUp className="w-4 h-4 text-[#FF2D2D]" />
                 </div>
 
                 {results.serp.position ? (
                   <div className="flex items-baseline gap-3">
-                    <span className="text-5xl font-extrabold text-white tracking-tight">#{results.serp.position}</span>
+                    <span className="text-5xl font-extrabold text-foreground tracking-tight">#{results.serp.position}</span>
                     <span className="text-sm font-semibold text-[#FF2D2D]">client position</span>
                   </div>
                 ) : (
@@ -304,17 +304,17 @@ export default function QuickCheckPage() {
                       <div
                         key={r.url}
                         className={`flex items-start gap-3 rounded-lg px-3.5 py-2.5 transition-colors ${
-                          r.isClient ? "bg-[#250B0B] border border-[#FF2D2D]/40" : "bg-[#0D0909] border border-[rgba(255,255,255,0.06)]"
+                          r.isClient ? "bg-burgundy border border-[#FF2D2D]/40" : "bg-muted-bg border border-border"
                         }`}
                       >
                         <span className={`shrink-0 mt-0.5 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-extrabold ${
-                          r.isClient ? "bg-[#FF2D2D] text-white shadow-[0_0_8px_#FF2D2D]" : "bg-[#151010] text-[#A1A1AA]"
+                          r.isClient ? "bg-[#FF2D2D] text-white shadow-xs" : "bg-card border border-border text-muted-foreground"
                         }`}>
                           {r.position}
                         </span>
                         <div className="min-w-0">
-                          <p className={`text-xs font-bold truncate ${r.isClient ? "text-[#FF3B3B]" : "text-white"}`}>{r.title}</p>
-                          <p className="text-[11px] text-[#A1A1AA] truncate">{r.domain}</p>
+                          <p className={`text-xs font-bold truncate ${r.isClient ? "text-[#FF3B3B]" : "text-foreground"}`}>{r.title}</p>
+                          <p className="text-[11px] text-muted-foreground truncate">{r.domain}</p>
                         </div>
                       </div>
                     ))}
@@ -323,10 +323,10 @@ export default function QuickCheckPage() {
 
                 {results.serp.serpFeatures.length > 0 && (
                   <div className="pt-2">
-                    <p className="text-[11px] font-bold text-[#71717A] uppercase tracking-wider mb-2">SERP Features</p>
+                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-2">SERP Features</p>
                     <div className="flex flex-wrap gap-2">
                       {results.serp.serpFeatures.map((f) => (
-                        <span key={f} className="rounded-full bg-[#151010] border border-[rgba(255,255,255,0.10)] px-3 py-1 text-[11px] font-semibold text-[#A1A1AA]">
+                        <span key={f} className="rounded-full bg-muted-bg border border-border px-3 py-1 text-[11px] font-semibold text-muted-foreground">
                           {f.replace(/_/g, " ")}
                         </span>
                       ))}
@@ -336,15 +336,15 @@ export default function QuickCheckPage() {
               </div>
 
               {/* AIO card */}
-              <div className="bg-[#100C0C] border border-[rgba(255,255,255,0.10)] rounded-xl p-6 space-y-4 shadow-md">
-                <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.06)] pb-3">
-                  <h3 className="text-xs font-bold text-[#A1A1AA] uppercase tracking-wider">AI Search Mode Status</h3>
+              <div className="bg-card border border-border rounded-xl p-6 space-y-4 shadow-sm">
+                <div className="flex items-center justify-between border-b border-border pb-3">
+                  <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">AI Search Mode Status</h3>
                   <Zap className="w-4 h-4 text-[#FF2D2D]" />
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <span className={`w-3 h-3 rounded-full ${results.aio.aioPresent ? "bg-[#FF2D2D] shadow-[0_0_10px_#FF2D2D]" : "bg-[#71717A]"}`} />
-                  <span className="text-sm font-bold text-white">
+                  <span className={`w-3 h-3 rounded-full ${results.aio.aioPresent ? "bg-[#FF2D2D] shadow-[0_0_10px_#FF2D2D]" : "bg-muted-foreground"}`} />
+                  <span className="text-sm font-bold text-foreground">
                     {results.aio.aioPresent ? "AI Answer Mode Triggered" : "No AI Answer for this query"}
                   </span>
                 </div>
@@ -354,14 +354,14 @@ export default function QuickCheckPage() {
                     <span className={`text-xs font-extrabold px-3 py-1.5 rounded-full border ${
                       results.aio.clientCited
                         ? "bg-[#22C55E]/10 text-[#22C55E] border-[#22C55E]/30"
-                        : "bg-[#151010] text-[#71717A] border-[rgba(255,255,255,0.10)]"
+                        : "bg-muted-bg text-muted-foreground border-border"
                     }`}>
                       {results.aio.clientCited ? "✓ Cited as source" : "✗ Not a cited source"}
                     </span>
                     <span className={`text-xs font-extrabold px-3 py-1.5 rounded-full border ${
                       results.aio.mentionedInText
-                        ? "bg-blue-500/10 text-blue-400 border-blue-500/30"
-                        : "bg-[#151010] text-[#71717A] border-[rgba(255,255,255,0.10)]"
+                        ? "bg-blue-500/10 text-blue-500 border-blue-500/30"
+                        : "bg-muted-bg text-muted-foreground border-border"
                     }`}>
                       {results.aio.mentionedInText ? "✓ Mentioned in text" : "✗ Not mentioned in text"}
                     </span>
@@ -370,15 +370,15 @@ export default function QuickCheckPage() {
 
                 {results.aio.aioBlocks.length > 0 && (
                   <div className="space-y-2 pt-2">
-                    <p className="text-[11px] font-bold text-[#71717A] uppercase tracking-wider">AI Answer Preview</p>
-                    <div className="bg-[#0D0909] border border-[rgba(255,255,255,0.06)] rounded-lg p-3.5 space-y-2 max-h-48 overflow-y-auto">
+                    <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">AI Answer Preview</p>
+                    <div className="bg-muted-bg border border-border rounded-lg p-3.5 space-y-2 max-h-48 overflow-y-auto">
                       {results.aio.aioBlocks.map((block, i) => (
                         block.type === "paragraph" ? (
-                          <p key={i} className="text-xs text-[#A1A1AA] leading-relaxed">{block.snippet}</p>
+                          <p key={i} className="text-xs text-muted-foreground leading-relaxed">{block.snippet}</p>
                         ) : block.type === "list" && block.list ? (
                           <ul key={i} className="space-y-1.5">
                             {block.list.map((item, j) => (
-                              <li key={j} className="flex gap-2 text-xs text-[#A1A1AA]">
+                              <li key={j} className="flex gap-2 text-xs text-muted-foreground">
                                 <span className="text-[#FF2D2D] font-bold shrink-0">•</span>
                                 <span>{item.snippet}</span>
                               </li>
@@ -392,14 +392,14 @@ export default function QuickCheckPage() {
 
                 {/* AI Intelligence */}
                 {results.intelligence && (
-                  <div className="space-y-3 pt-3 border-t border-[rgba(255,255,255,0.08)]">
-                    <div className="bg-[#250B0B] border border-[#FF2D2D]/30 rounded-xl px-4 py-3">
+                  <div className="space-y-3 pt-3 border-t border-border">
+                    <div className="bg-burgundy border border-[#FF2D2D]/30 rounded-xl px-4 py-3">
                       <p className="text-[11px] text-[#FF2D2D] font-bold mb-1 uppercase tracking-wider">AI Insight</p>
-                      <p className="text-xs text-white leading-relaxed">{results.intelligence.insight}</p>
+                      <p className="text-xs text-foreground leading-relaxed">{results.intelligence.insight}</p>
                     </div>
-                    <div className="bg-[#0D0909] border border-[rgba(255,255,255,0.08)] rounded-xl px-4 py-3">
-                      <p className="text-[11px] text-[#A1A1AA] font-bold mb-1 uppercase tracking-wider">Recommended Action</p>
-                      <p className="text-xs text-[#A1A1AA] leading-relaxed">{results.intelligence.recommendedAction}</p>
+                    <div className="bg-muted-bg border border-border rounded-xl px-4 py-3">
+                      <p className="text-[11px] text-muted-foreground font-bold mb-1 uppercase tracking-wider">Recommended Action</p>
+                      <p className="text-xs text-muted-foreground leading-relaxed">{results.intelligence.recommendedAction}</p>
                     </div>
                   </div>
                 )}
@@ -413,9 +413,9 @@ export default function QuickCheckPage() {
 
             {/* Citations */}
             {results.aio.aioPresent && results.aio.citations.length > 0 && (
-              <div className="bg-[#100C0C] border border-[rgba(255,255,255,0.10)] rounded-xl p-6 shadow-md">
-                <div className="flex items-center justify-between mb-5 border-b border-[rgba(255,255,255,0.06)] pb-3">
-                  <h3 className="text-xs font-bold text-[#A1A1AA] uppercase tracking-wider">AI Mode Citations</h3>
+              <div className="bg-card border border-border rounded-xl p-6 shadow-sm">
+                <div className="flex items-center justify-between mb-5 border-b border-border pb-3">
+                  <h3 className="text-xs font-bold text-muted-foreground uppercase tracking-wider">AI Mode Citations</h3>
                   <span className="text-xs font-mono font-bold text-[#FF2D2D]">{results.aio.citations.length} sources cited</span>
                 </div>
                 <div className="space-y-3">

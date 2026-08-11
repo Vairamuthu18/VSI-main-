@@ -71,16 +71,16 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search keywords, clients, AI citations..."
-            className="w-full bg-muted-bg border border-border rounded-lg pl-9 pr-14 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 transition-all shadow-inner"
+            className="w-full bg-muted-bg border border-border rounded-xl pl-9 pr-14 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 transition-all shadow-inner"
           />
           {!searchQuery ? (
-            <div className="absolute right-3 pointer-events-none hidden sm:flex items-center gap-0.5 text-[10px] font-mono font-semibold text-muted-foreground bg-muted-bg border border-border px-1.5 py-0.5 rounded-md">
+            <div className="absolute right-3 pointer-events-none hidden sm:flex items-center gap-0.5 text-[10px] font-mono font-semibold text-muted-foreground bg-card border border-border px-1.5 py-0.5 rounded-md">
               <Command size={10} /> K
             </div>
           ) : (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-3 text-[10px] uppercase font-bold text-muted-foreground hover:text-foreground px-1.5 py-0.5 rounded bg-muted-bg cursor-pointer"
+              className="absolute right-3 text-[10px] uppercase font-bold text-muted-foreground hover:text-foreground px-1.5 py-0.5 rounded bg-card cursor-pointer"
             >
               Clear
             </button>
@@ -170,41 +170,41 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
           <button
             onClick={() => setShowProfileMenu(!showProfileMenu)}
             type="button"
-            className={`flex items-center gap-2.5 p-1.5 px-3 rounded-full hover:bg-[#0D0909] border transition-all cursor-pointer ${
-              showProfileMenu ? "bg-[#0D0909] border-[#FF2D2D]/50 ring-2 ring-[#FF2D2D]/20" : "border-[rgba(255,255,255,0.10)]"
+            className={`flex items-center gap-2.5 p-1.5 px-3 rounded-full hover:bg-muted-bg border transition-all cursor-pointer ${
+              showProfileMenu ? "bg-muted-bg border-[#FF2D2D]/50 ring-2 ring-[#FF2D2D]/20" : "border-border"
             }`}
           >
             <div className="relative">
               <div className="w-7 h-7 rounded-full bg-[#FF2D2D] flex items-center justify-center text-white font-extrabold text-xs shadow-[0_0_12px_rgba(255,45,45,0.4)]">
                 {initials}
               </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#22C55E] ring-2 ring-[#080707]" title="Active" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#22C55E] ring-2 ring-card" title="Active" />
             </div>
 
             <div className="hidden sm:block text-left min-w-0">
-              <p className="text-xs font-extrabold text-white leading-tight truncate max-w-[130px]">
+              <p className="text-xs font-extrabold text-foreground leading-tight truncate max-w-[130px]">
                 {displayName}
               </p>
-              <p className="text-[10px] text-[#A1A1AA] capitalize truncate max-w-[130px] font-medium">
+              <p className="text-[10px] text-muted-foreground capitalize truncate max-w-[130px] font-medium">
                 {userRole.replace("_", " ")}
               </p>
             </div>
-            <ChevronDown size={14} className={`text-[#71717A] hidden sm:block transition-transform duration-200 ${showProfileMenu ? "rotate-180" : ""}`} />
+            <ChevronDown size={14} className={`text-muted-foreground hidden sm:block transition-transform duration-200 ${showProfileMenu ? "rotate-180" : ""}`} />
           </button>
 
           {/* Interactive Profile Dropdown */}
           {showProfileMenu && (
-            <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#100C0C] border border-[rgba(255,255,255,0.10)] p-3 shadow-[0_8px_35px_rgba(0,0,0,0.9)] z-50 animate-in fade-in zoom-in-95 duration-150 space-y-3">
+            <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-card border border-border p-3 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150 space-y-3">
               {/* Profile info header */}
-              <div className="p-3 rounded-xl bg-[#0D0909] border border-[rgba(255,255,255,0.08)]">
+              <div className="p-3 rounded-xl bg-muted-bg border border-border">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-[#FF2D2D] flex items-center justify-center text-white font-extrabold text-xs shadow-[0_0_12px_rgba(255,45,45,0.35)]">
                     {initials}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-extrabold text-white truncate">{displayName}</p>
-                    <p className="text-[11px] text-[#A1A1AA] truncate font-mono">{userEmail}</p>
-                    <span className="inline-block mt-1.5 text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#250B0B] text-[#FF2D2D] border border-[#FF2D2D]/40 tracking-wider">
+                    <p className="text-xs font-extrabold text-foreground truncate">{displayName}</p>
+                    <p className="text-[11px] text-muted-foreground truncate font-mono">{userEmail}</p>
+                    <span className="inline-block mt-1.5 text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#FF2D2D]/10 text-[#FF2D2D] border border-[#FF2D2D]/40 tracking-wider">
                       {userRole.replace("_", " ")}
                     </span>
                   </div>
@@ -216,7 +216,7 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
                 <Link
                   href="/"
                   onClick={() => setShowProfileMenu(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-white hover:bg-[#151010] transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-foreground hover:bg-muted-bg transition-colors"
                 >
                   <Globe size={15} className="text-[#FF2D2D]" />
                   <span>Website Landing Page</span>

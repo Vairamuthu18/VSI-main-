@@ -116,7 +116,7 @@ export default function MessagesPage() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-64px)] bg-[#080707] font-sans text-white overflow-hidden relative">
+    <div className="flex h-[calc(100vh-64px)] bg-background font-sans text-foreground overflow-hidden relative transition-colors">
       {/* Toast Notification Banner */}
       <AnimatePresence>
         {toastMessage && (
@@ -141,11 +141,11 @@ export default function MessagesPage() {
       </AnimatePresence>
 
       {/* Sidebar Navigation */}
-      <aside className="w-64 border-r border-[rgba(255,255,255,0.08)] hidden md:flex flex-col bg-[#0D0909]">
+      <aside className="w-64 border-r border-border hidden md:flex flex-col bg-card transition-colors">
         <div className="p-4">
           <button 
             onClick={handleOpenNewCompose}
-            className="w-full flex items-center justify-center gap-2 py-3 bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white font-extrabold rounded-xl shadow-[0_0_20px_rgba(255,45,45,0.35)] hover:shadow-[0_0_30px_rgba(255,45,45,0.55)] transition-all hover:-translate-y-0.5 cursor-pointer text-xs uppercase tracking-wider"
+            className="w-full flex items-center justify-center gap-2 py-3 bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white font-extrabold rounded-xl shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 cursor-pointer text-xs uppercase tracking-wider"
           >
             <Plus size={18} />
             Compose Message
@@ -162,17 +162,17 @@ export default function MessagesPage() {
                 onClick={() => setActiveFolder(folder.id)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   isActive 
-                    ? "bg-[#250B0B] text-[#FF2D2D] border border-[#FF2D2D]/30 shadow-sm" 
-                    : "text-[#A1A1AA] hover:bg-[#151010] hover:text-white"
+                    ? "bg-burgundy text-[#FF2D2D] border border-[#FF2D2D]/30 shadow-xs" 
+                    : "text-muted-foreground hover:bg-muted-bg hover:text-foreground"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon size={18} className={isActive ? "text-[#FF2D2D]" : "text-[#71717A]"} />
+                  <Icon size={18} className={isActive ? "text-[#FF2D2D]" : "text-muted-foreground"} />
                   {folder.label}
                 </div>
                 {folder.badge !== undefined && folder.badge > 0 && (
                   <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full font-mono ${
-                    isActive ? "bg-[#FF2D2D] text-white shadow-xs" : "bg-[#100C0C] border border-[rgba(255,255,255,0.08)] text-[#A1A1AA]"
+                    isActive ? "bg-[#FF2D2D] text-white shadow-xs" : "bg-muted-bg border border-border text-muted-foreground"
                   }`}>
                     {folder.badge}
                   </span>
@@ -184,17 +184,17 @@ export default function MessagesPage() {
       </aside>
 
       {/* Main Message List */}
-      <main className="flex-1 flex flex-col min-w-0 bg-[#080707]">
+      <main className="flex-1 flex flex-col min-w-0 bg-background transition-colors">
         {/* Header Toolbar */}
-        <div className="h-16 border-b border-[rgba(255,255,255,0.08)] flex items-center px-4 sm:px-6 justify-between shrink-0 bg-[#080707]/95 backdrop-blur-md gap-3">
+        <div className="h-16 border-b border-border flex items-center px-4 sm:px-6 justify-between shrink-0 bg-card/95 backdrop-blur-md gap-3">
           <div className="flex-1 max-w-md relative">
-            <SearchIcon size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
+            <SearchIcon size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input 
               type="text" 
               placeholder={`Search in ${activeFolder}...`} 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#0E0A0A] border border-[rgba(255,255,255,0.12)] rounded-lg pl-9 pr-4 py-2 text-xs text-white placeholder:text-[#71717A] outline-none focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 transition-all font-medium"
+              className="w-full bg-muted-bg border border-border rounded-lg pl-9 pr-4 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 transition-all font-medium"
             />
           </div>
 
@@ -202,7 +202,7 @@ export default function MessagesPage() {
             {/* Sort Toggle */}
             <button
               onClick={() => setSortBy(prev => prev === "newest" ? "oldest" : "newest")}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E0A0A] border border-[rgba(255,255,255,0.10)] text-xs font-bold text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-muted-bg border border-border text-xs font-bold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
               title="Toggle Sort Order"
             >
               <ArrowUpDown size={14} />
@@ -213,12 +213,12 @@ export default function MessagesPage() {
             <select
               value={filterPriority}
               onChange={(e) => setFilterPriority(e.target.value)}
-              className="bg-[#0E0A0A] border border-[rgba(255,255,255,0.10)] rounded-lg px-3 py-1.5 text-xs font-bold text-[#A1A1AA] outline-none cursor-pointer focus:border-[#FF2D2D]"
+              className="bg-muted-bg border border-border rounded-lg px-3 py-1.5 text-xs font-bold text-muted-foreground outline-none cursor-pointer focus:border-[#FF2D2D]"
             >
-              <option value="all" className="bg-[#100C0C]">All Priority</option>
-              <option value="high" className="bg-[#100C0C]">High Priority</option>
-              <option value="normal" className="bg-[#100C0C]">Normal</option>
-              <option value="low" className="bg-[#100C0C]">Low</option>
+              <option value="all" className="bg-card text-foreground">All Priority</option>
+              <option value="high" className="bg-card text-foreground">High Priority</option>
+              <option value="normal" className="bg-card text-foreground">Normal</option>
+              <option value="low" className="bg-card text-foreground">Low</option>
             </select>
 
             {/* Unread Filter Toggle */}
@@ -226,8 +226,8 @@ export default function MessagesPage() {
               onClick={() => setFilterUnread(!filterUnread)}
               className={`p-2 rounded-lg border transition-all cursor-pointer ${
                 filterUnread 
-                  ? 'bg-[#250B0B] border-[#FF2D2D]/40 text-[#FF2D2D]' 
-                  : 'bg-[#0E0A0A] border-[rgba(255,255,255,0.10)] text-[#71717A] hover:text-white'
+                  ? 'bg-burgundy border-[#FF2D2D]/40 text-[#FF2D2D]' 
+                  : 'bg-muted-bg border-border text-muted-foreground hover:text-foreground'
               }`}
               title="Filter unread"
             >
@@ -241,13 +241,13 @@ export default function MessagesPage() {
         </div>
 
         {/* Message List Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#080707]">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-background">
           <div className="max-w-4xl mx-auto">
             {isLoading ? (
               // Loading Skeleton
               <div className="space-y-3">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-20 rounded-xl bg-[#100C0C] border border-[rgba(255,255,255,0.08)] animate-pulse p-4" />
+                  <div key={i} className="h-20 rounded-xl bg-card border border-border animate-pulse p-4" />
                 ))}
               </div>
             ) : (
@@ -256,37 +256,37 @@ export default function MessagesPage() {
                   // Custom Empty States for Drafts, Archived, and standard folders
                   <motion.div 
                     initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
-                    className="flex flex-col items-center justify-center py-24 text-center text-[#71717A]"
+                    className="flex flex-col items-center justify-center py-24 text-center text-muted-foreground"
                   >
                     {activeFolder === "drafts" ? (
                       <>
                         <div className="text-5xl mb-4 select-none">📝</div>
-                        <h3 className="text-xl font-extrabold text-white mb-1">No Drafts</h3>
-                        <p className="text-xs text-[#A1A1AA] max-w-sm">
+                        <h3 className="text-xl font-extrabold text-foreground mb-1">No Drafts</h3>
+                        <p className="text-xs text-muted-foreground max-w-sm">
                           Your saved drafts will appear here.
                         </p>
                       </>
                     ) : activeFolder === "archived" ? (
                       <>
                         <div className="text-5xl mb-4 select-none">📦</div>
-                        <h3 className="text-xl font-extrabold text-white mb-1">No Archived Messages</h3>
-                        <p className="text-xs text-[#A1A1AA] max-w-sm">
+                        <h3 className="text-xl font-extrabold text-foreground mb-1">No Archived Messages</h3>
+                        <p className="text-xs text-muted-foreground max-w-sm">
                           Archived conversations will appear here.
                         </p>
                       </>
                     ) : activeFolder === "sent" ? (
                       <>
                         <div className="text-5xl mb-4 select-none">📨</div>
-                        <h3 className="text-xl font-extrabold text-white mb-1">No Sent Messages</h3>
-                        <p className="text-xs text-[#A1A1AA] max-w-sm">
+                        <h3 className="text-xl font-extrabold text-foreground mb-1">No Sent Messages</h3>
+                        <p className="text-xs text-muted-foreground max-w-sm">
                           Messages you compose and send will appear here.
                         </p>
                       </>
                     ) : (
                       <>
                         <div className="text-5xl mb-4 select-none">📥</div>
-                        <h3 className="text-xl font-extrabold text-white mb-1">No Messages Found</h3>
-                        <p className="text-xs text-[#A1A1AA] max-w-sm">
+                        <h3 className="text-xl font-extrabold text-foreground mb-1">No Messages Found</h3>
+                        <p className="text-xs text-muted-foreground max-w-sm">
                           You're all caught up in {activeFolder}.
                         </p>
                       </>
@@ -319,13 +319,13 @@ export default function MessagesPage() {
                           onClick={() => handleMessageClick(msg)}
                           className={`group relative flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all duration-200 hover:-translate-y-0.5 ${
                             msg.status === "unread" 
-                              ? "bg-[#100C0C] border-[#FF2D2D]/40 shadow-[0_0_20px_rgba(255,45,45,0.15)]" 
-                              : "bg-[#100C0C] border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,45,45,0.35)] hover:bg-[#151010]"
+                              ? "bg-card border-[#FF2D2D]/40 shadow-xs" 
+                              : "bg-card border-border hover:border-[#FF2D2D]/40 hover:bg-muted-bg/50 shadow-xs"
                           }`}
                         >
                           {/* Unread Bar Indicator */}
                           {msg.status === "unread" && (
-                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 bg-[#FF2D2D] rounded-r-full shadow-[0_0_10px_rgba(255,45,45,0.5)]" />
+                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 bg-[#FF2D2D] rounded-r-full shadow-xs" />
                           )}
 
                           {/* Star / Avatar */}
@@ -334,13 +334,13 @@ export default function MessagesPage() {
                               onClick={(e) => { e.stopPropagation(); toggleStar(msg.id); }}
                               className={`p-1 rounded-full transition-colors ${
                                 msg.isStarred 
-                                  ? 'text-amber-400 hover:text-amber-500' 
-                                  : 'text-[#71717A] hover:text-amber-400'
+                                  ? 'text-amber-500 hover:text-amber-600' 
+                                  : 'text-muted-foreground hover:text-amber-500'
                               }`}
                             >
                               <Star size={18} fill={msg.isStarred ? "currentColor" : "none"} />
                             </button>
-                            <div className="w-10 h-10 rounded-full bg-[#0D0909] border border-[rgba(255,255,255,0.10)] flex items-center justify-center shrink-0 overflow-hidden text-sm font-extrabold text-white">
+                            <div className="w-10 h-10 rounded-full bg-muted-bg border border-border flex items-center justify-center shrink-0 overflow-hidden text-sm font-extrabold text-foreground">
                               {displayUser?.avatar ? (
                                 <img src={displayUser.avatar} alt={displayUser.name} className="w-full h-full object-cover" />
                               ) : (
@@ -353,7 +353,7 @@ export default function MessagesPage() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between mb-1 gap-2">
                               <div className="flex items-center gap-2 truncate">
-                                <h4 className={`text-sm truncate ${msg.status === "unread" ? 'font-extrabold text-white' : 'font-bold text-white/90'}`}>
+                                <h4 className={`text-sm truncate ${msg.status === "unread" ? 'font-extrabold text-foreground' : 'font-bold text-foreground/90'}`}>
                                   {isDraft 
                                     ? `Draft: ${displayUser?.name || displayUser?.email || 'Recipient'}` 
                                     : activeFolder === "sent" 
@@ -363,39 +363,39 @@ export default function MessagesPage() {
 
                                 {/* Priority Badge */}
                                 {msg.priority === "high" && (
-                                  <span className="px-2 py-0.5 rounded-full bg-[#250B0B] border border-[#FF2D2D]/40 text-[#FF2D2D] text-[10px] font-extrabold uppercase tracking-wider">
+                                  <span className="px-2 py-0.5 rounded-full bg-burgundy border border-[#FF2D2D]/40 text-[#FF2D2D] text-[10px] font-extrabold uppercase tracking-wider">
                                     High
                                   </span>
                                 )}
                                 {isDraft && (
-                                  <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-extrabold uppercase">
+                                  <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-500 text-[10px] font-extrabold uppercase">
                                     Draft
                                   </span>
                                 )}
                               </div>
 
-                              <span className={`text-xs whitespace-nowrap ml-2 flex items-center gap-1 font-mono ${msg.status === "unread" ? 'font-bold text-[#FF2D2D]' : 'text-[#71717A]'}`}>
+                              <span className={`text-xs whitespace-nowrap ml-2 flex items-center gap-1 font-mono ${msg.status === "unread" ? 'font-bold text-[#FF2D2D]' : 'text-muted-foreground'}`}>
                                 <Clock size={12} className="opacity-70" />
                                 {formattedDate} {formattedTime}
                               </span>
                             </div>
 
                             <div className="flex items-baseline gap-2">
-                              <span className={`text-xs sm:text-sm font-bold truncate ${msg.status === "unread" ? 'text-white' : 'text-white/90'}`}>
+                              <span className={`text-xs sm:text-sm font-bold truncate ${msg.status === "unread" ? 'text-foreground' : 'text-foreground/90'}`}>
                                 {msg.subject || "(No Subject)"}
                               </span>
-                              <span className="hidden sm:inline text-xs text-[#A1A1AA] truncate flex-1 font-medium">
+                              <span className="hidden sm:inline text-xs text-muted-foreground truncate flex-1 font-medium">
                                 — {msg.preview || "(No content)"}
                               </span>
                             </div>
-                            <span className="sm:hidden text-xs text-[#A1A1AA] truncate block mt-1 font-medium">
+                            <span className="sm:hidden text-xs text-muted-foreground truncate block mt-1 font-medium">
                               {msg.preview || "(No content)"}
                             </span>
                           </div>
 
                           {/* Attachment Icon */}
                           {msg.attachments && msg.attachments.length > 0 && (
-                            <div className="absolute right-4 bottom-4 sm:static flex items-center justify-center p-2 rounded-lg bg-[#0D0909] border border-[rgba(255,255,255,0.10)] text-[#FF2D2D]" title={`${msg.attachments.length} attachment(s)`}>
+                            <div className="absolute right-4 bottom-4 sm:static flex items-center justify-center p-2 rounded-lg bg-muted-bg border border-border text-[#FF2D2D]" title={`${msg.attachments.length} attachment(s)`}>
                               <Paperclip size={14} />
                             </div>
                           )}

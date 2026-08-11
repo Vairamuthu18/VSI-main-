@@ -84,11 +84,11 @@ export default function Sidebar({
   const onAdmin = pathname.startsWith("/admin");
 
   const sidebarContent = (
-    <div className="flex flex-col h-full min-h-0 relative overflow-hidden bg-card">
+    <div className="flex flex-col h-full min-h-0 relative overflow-hidden bg-card text-foreground">
       {/* 1. Brand Header */}
-      <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-border/80 bg-card shrink-0 z-10">
+      <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-border bg-card shrink-0 z-10">
         <Link href="/dashboard" className="flex items-center gap-3 min-w-0 group">
-          <div className="w-9 h-9 rounded-full bg-[#180808] flex items-center justify-center shrink-0 border border-red-900/60 shadow-[0_0_12px_rgba(239,68,68,0.25)] overflow-hidden p-0.5">
+          <div className="w-9 h-9 rounded-full bg-[#180808] flex items-center justify-center shrink-0 border border-[#FF2D2D]/40 shadow-[0_0_12px_rgba(255,45,45,0.25)] overflow-hidden p-0.5">
             <Image
               src="/assets/vg-logo.png"
               alt="SearchIntel"
@@ -99,21 +99,21 @@ export default function Sidebar({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <p className="text-sm font-bold text-foreground tracking-tight leading-none group-hover:text-primary transition-colors">
+              <p className="text-sm font-extrabold text-foreground tracking-tight leading-none group-hover:text-[#FF2D2D] transition-colors">
                 SearchIntel
               </p>
-              <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-primary/10 text-primary border border-primary/20">
+              <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#FF2D2D]/10 text-[#FF2D2D] border border-[#FF2D2D]/30">
                 PRO
               </span>
             </div>
-            <p className="mt-1 text-[10px] font-medium text-muted-foreground uppercase tracking-wider truncate leading-none">
+            <p className="mt-1 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider truncate leading-none">
               AI SEARCH INTELLIGENCE
             </p>
           </div>
         </Link>
         <button
           onClick={() => setOpen(false)}
-          className="md:hidden rounded-[20px] p-1.5 text-muted-foreground hover:bg-muted-bg hover:text-foreground transition-colors"
+          className="md:hidden rounded-lg p-1.5 text-muted-foreground hover:bg-muted-bg hover:text-foreground transition-colors"
           title="Collapse Sidebar"
         >
           <span className="text-xs font-mono">←</span>
@@ -121,24 +121,24 @@ export default function Sidebar({
       </div>
 
       {/* 2. Agency Workspace Card */}
-      <div className="px-4 py-3 border-b border-border/80 bg-card/60 shrink-0 z-10">
-        <div className="flex items-center justify-between gap-2 p-2 rounded-[20px] bg-card border border-border/80 shadow-2xs">
+      <div className="px-4 py-3 border-b border-border bg-card shrink-0 z-10">
+        <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-muted-bg border border-border shadow-xs">
           <div className="flex items-center gap-2.5 min-w-0">
             {agencyLogoUrl ? (
-              <Image src={agencyLogoUrl} alt={agencyName} width={24} height={24} className="rounded-lg shrink-0 object-contain shadow-2xs border border-border" unoptimized />
+              <Image src={agencyLogoUrl} alt={agencyName} width={24} height={24} className="rounded-lg shrink-0 object-contain border border-border" unoptimized />
             ) : (
-              <div className="w-6 h-6 rounded-lg bg-primary text-white flex items-center justify-center font-bold text-[11px] shadow-2xs">
+              <div className="w-6 h-6 rounded-lg bg-[#FF2D2D] text-white flex items-center justify-center font-black text-[11px] shadow-[0_0_10px_rgba(255,45,45,0.4)]">
                 {agencyName.slice(0, 1).toUpperCase()}
               </div>
             )}
             <div className="min-w-0">
-              <p className="text-xs font-bold text-foreground truncate">{agencyName}</p>
-              <p className="text-[9px] text-muted-foreground font-medium uppercase tracking-wider">Enterprise Workspace</p>
+              <p className="text-xs font-extrabold text-foreground truncate">{agencyName}</p>
+              <p className="text-[9px] text-muted-foreground font-semibold uppercase tracking-wider">Enterprise Workspace</p>
             </div>
           </div>
           <Link
             href="/dashboard/settings"
-            className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-muted-bg transition-colors shrink-0"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-[#FF2D2D] hover:bg-card transition-colors shrink-0"
             title="Workspace Settings"
           >
             <Settings size={14} />
@@ -153,10 +153,10 @@ export default function Sidebar({
             <p className="px-2 text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">ADMINISTRATION</p>
             <Link
               href="/admin"
-              className={`flex items-center justify-between gap-2.5 rounded-[14px] px-4 py-2.5 text-xs transition-all ${
+              className={`flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all ${
                 onAdmin
-                  ? "bg-amber-500 text-white font-bold shadow-sm"
-                  : "text-muted-foreground hover:bg-muted-bg hover:text-foreground font-medium"
+                  ? "bg-amber-500 text-white shadow-sm"
+                  : "text-muted-foreground hover:bg-muted-bg hover:text-foreground"
               }`}
             >
               <div className="flex items-center gap-2.5">
@@ -178,10 +178,10 @@ export default function Sidebar({
                   <Link
                     key={href}
                     href={href}
-                    className={`flex items-center justify-between gap-2.5 rounded-[14px] px-4 py-2.5 text-xs transition-all ${
+                    className={`flex items-center justify-between gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-bold transition-all ${
                       active
-                        ? "bg-[#FF2D2D] text-white font-bold shadow-[0_0_15px_rgba(255,45,45,0.3)]"
-                        : "text-muted-foreground hover:bg-muted-bg hover:text-foreground rounded-[14px] font-medium"
+                        ? "bg-[#FF2D2D] text-white shadow-[0_0_18px_rgba(255,45,45,0.35)]"
+                        : "text-muted-foreground hover:bg-muted-bg hover:text-foreground"
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
@@ -196,22 +196,22 @@ export default function Sidebar({
         ))}
 
         {/* Client Portfolio Section */}
-        <div className="space-y-2 pt-3 border-t border-border/80">
+        <div className="space-y-2 pt-3 border-t border-border">
           <div className="flex items-center justify-between px-2">
             <p className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">
               {userRole === "super_admin" ? `CLIENTS (${clients.length})` : `PORTFOLIO (${clients.length})`}
             </p>
             <Link
               href="/dashboard/clients"
-              className="text-[10px] font-bold text-primary hover:underline uppercase tracking-wider transition-colors"
+              className="text-[10px] font-extrabold text-[#FF2D2D] hover:underline uppercase tracking-wider transition-colors"
             >
               ALL →
             </Link>
           </div>
 
           {clients.length === 0 ? (
-            <div className="px-3 py-3 rounded-xl border border-dashed border-border text-center">
-              <p className="text-xs text-muted-foreground font-medium">No clients tracked</p>
+            <div className="px-3 py-3 rounded-xl border border-dashed border-border bg-muted-bg/50 text-center">
+              <p className="text-xs text-muted-foreground font-semibold">No clients tracked</p>
             </div>
           ) : (
             <ClientList clients={clients} isClientOn={isClientOn} />
@@ -219,7 +219,7 @@ export default function Sidebar({
 
           <Link
             href="/dashboard/clients/new"
-            className="mt-2 flex items-center justify-between rounded-xl border border-dashed border-border hover:border-[#FF2D2D] bg-card hover:bg-[#250B0B]/40 px-3 py-2 text-xs font-semibold text-foreground hover:text-[#FF2D2D] transition-all group"
+            className="mt-2 flex items-center justify-between rounded-xl border border-dashed border-border hover:border-[#FF2D2D] bg-card hover:bg-muted-bg px-3 py-2 text-xs font-bold text-foreground hover:text-[#FF2D2D] transition-all group shadow-xs"
           >
             <span className="flex items-center gap-2">
               <Plus size={14} className="text-[#FF2D2D] group-hover:scale-110 transition-transform" /> Add Client
@@ -231,8 +231,8 @@ export default function Sidebar({
 
       {/* 4. Bottom User Profile Card (Conditionally rendered, disabled by default) */}
       {showSidebarProfile && (
-        <div className="sticky bottom-0 left-0 right-0 z-20 px-4 py-3 border-t border-border/80 bg-card/95 backdrop-blur-md shrink-0 shadow-lg">
-          <div className="p-3 bg-muted-bg/60 rounded-[18px] border border-border/80 space-y-2.5 shadow-2xs">
+        <div className="sticky bottom-0 left-0 right-0 z-20 px-4 py-3 border-t border-border bg-card/95 backdrop-blur-md shrink-0 shadow-lg">
+          <div className="p-3 bg-muted-bg rounded-xl border border-border space-y-2.5 shadow-xs">
             <div className="flex items-center justify-between gap-2 px-1">
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold text-foreground truncate" title={userEmail}>
@@ -247,7 +247,7 @@ export default function Sidebar({
               <button
                 onClick={toggleTheme}
                 type="button"
-                className="p-1.5 rounded-lg bg-card border border-border text-muted-foreground hover:text-primary transition-colors shadow-2xs shrink-0 cursor-pointer"
+                className="p-1.5 rounded-lg bg-card border border-border text-muted-foreground hover:text-[#FF2D2D] transition-colors shrink-0 cursor-pointer"
                 title="Toggle Light/Dark Theme"
               >
                 {resolvedTheme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
@@ -257,7 +257,7 @@ export default function Sidebar({
             <button
               onClick={handleSignOut}
               type="button"
-              className="w-full flex items-center justify-center gap-2 rounded-xl bg-card hover:bg-muted-bg border border-border px-3 py-2 text-xs font-bold text-foreground shadow-2xs transition-all cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 rounded-xl bg-card hover:bg-muted-bg border border-border px-3 py-2 text-xs font-bold text-foreground transition-all cursor-pointer"
             >
               <LogOut size={14} /> Sign out
             </button>
@@ -274,12 +274,12 @@ export default function Sidebar({
         <div className="flex items-center gap-3">
           <button
             onClick={() => setOpen(true)}
-            className="rounded-[20px] p-2 text-muted-foreground bg-card hover:bg-muted-bg transition-colors"
+            className="rounded-lg p-2 text-muted-foreground bg-muted-bg hover:bg-card transition-colors"
             aria-label="Open menu"
           >
             <Menu size={18} />
           </button>
-          <div className="w-7 h-7 rounded-full bg-[#180808] flex items-center justify-center shrink-0 border border-red-900/60 shadow-[0_0_8px_rgba(239,68,68,0.25)] overflow-hidden p-0.5">
+          <div className="w-7 h-7 rounded-full bg-[#180808] flex items-center justify-center shrink-0 border border-[#FF2D2D]/40 shadow-[0_0_8px_rgba(255,45,45,0.25)] overflow-hidden p-0.5">
             <Image
               src="/assets/vg-logo.png"
               alt="SearchIntel"
@@ -288,16 +288,16 @@ export default function Sidebar({
               className="w-full h-full object-cover rounded-full mix-blend-screen"
             />
           </div>
-          <p className="text-sm font-bold text-foreground tracking-tight">SearchIntel</p>
+          <p className="text-sm font-extrabold text-foreground tracking-tight">SearchIntel</p>
         </div>
-        <p className="text-xs font-medium text-muted-foreground truncate max-w-[40%]">{agencyName}</p>
+        <p className="text-xs font-semibold text-muted-foreground truncate max-w-[40%]">{agencyName}</p>
       </div>
 
       {/* Backdrop */}
       {open && (
         <div
           onClick={() => setOpen(false)}
-          className="md:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-xs transition-opacity"
+          className="md:hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-xs transition-opacity"
           aria-hidden
         />
       )}
@@ -305,7 +305,7 @@ export default function Sidebar({
       {/* Sidebar Container */}
       <aside
         className={`
-          flex flex-col bg-card border-r border-border/80 
+          flex flex-col bg-card border-r border-border 
           fixed md:sticky top-0 inset-y-0 left-0 z-50
           w-64 h-screen max-h-screen shrink-0 overflow-hidden
           transition-transform duration-200 ease-out shadow-xl md:shadow-none

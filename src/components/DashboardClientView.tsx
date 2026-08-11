@@ -131,27 +131,27 @@ export default function DashboardClientView({
  };
 
   return (
-    <div className="p-4 sm:p-8 space-y-8 max-w-[1600px] mx-auto font-sans transition-colors bg-[#080707] text-white min-h-screen relative overflow-hidden">
+    <div className="p-4 sm:p-8 space-y-8 max-w-[1600px] mx-auto font-sans transition-colors bg-background text-foreground min-h-screen relative overflow-hidden">
       {/* Subtle ambient red background radial glow */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <div className="absolute top-[-100px] left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-radial from-[#FF2D2D]/12 via-[#250B0B]/5 to-transparent blur-[140px]" />
+        <div className="absolute top-[-100px] left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-radial from-[#FF2D2D]/12 via-[#250B0B]/5 to-transparent blur-[140px] opacity-40 dark:opacity-100" />
       </div>
 
       <div className="relative z-10 space-y-8">
         {/* ── Top Header & Global Toolbar ── */}
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 pb-6 border-b border-white/10">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 pb-6 border-b border-border">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
                 AI Search Intelligence
               </h1>
               {isSuperAdmin && (
-                <span className="rounded-full bg-[#250B0B] text-[#FF3B3B] border border-[#FF2D2D]/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider shadow-[0_0_12px_rgba(255,45,45,0.2)]">
+                <span className="rounded-full bg-[#FF2D2D]/10 text-[#FF3B3B] border border-[#FF2D2D]/30 px-3.5 py-1 text-xs font-bold uppercase tracking-wider shadow-[0_0_12px_rgba(255,45,45,0.2)]">
                   Super Admin Scope
                 </span>
               )}
             </div>
-            <p className="text-xs sm:text-sm text-[#A1A1AA] mt-1 font-medium">
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1 font-medium">
               Real-time generative AI citation monitoring, sentiment tracking, and competitive search analysis.
             </p>
           </div>
@@ -169,10 +169,10 @@ export default function DashboardClientView({
                 { value: "all", label: "All Time" }
               ]}
               trigger={
-                <div className="flex items-center gap-2 bg-[#100C0C] border border-white/10 hover:border-[#FF2D2D]/40 rounded-full px-4 py-2 text-xs font-bold text-white shadow-sm transition-all duration-300 hover:shadow-[0_0_16px_rgba(255,45,45,0.15)] outline-none cursor-pointer">
+                <div className="flex items-center gap-2 bg-card border border-border hover:border-[#FF2D2D]/40 rounded-full px-4 py-2 text-xs font-bold text-foreground shadow-sm transition-all duration-300 hover:shadow-[0_0_16px_rgba(255,45,45,0.15)] outline-none cursor-pointer">
                   <Calendar size={14} className="text-[#FF2D2D]" />
-                  <span className="text-[#A1A1AA]">Date Range:</span>
-                  <div className="flex items-center gap-1 font-bold text-white">
+                  <span className="text-muted-foreground">Date Range:</span>
+                  <div className="flex items-center gap-1 font-bold text-foreground">
                     <span>
                       {dateRange === "30d" ? "Last 30 Days" : 
                        dateRange === "7d" ? "Last 7 Days" : 
@@ -204,7 +204,7 @@ export default function DashboardClientView({
               <button
                 onClick={handleExportPDF}
                 type="button"
-                className="flex items-center gap-2 rounded-full px-4 py-2 bg-[#100C0C] border border-[#FF2D2D]/40 text-white hover:bg-[#FF2D2D]/10 text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="flex items-center gap-2 rounded-full px-4 py-2 bg-card border border-[#FF2D2D]/40 text-foreground hover:bg-muted-bg text-xs font-bold transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                 title="Export Printable PDF report"
               >
                 <Download size={14} className="text-[#FF3B3B]" />
@@ -217,102 +217,102 @@ export default function DashboardClientView({
         {/* ── Section 1: 6 Core Enterprise Analytics Cards Grid ── */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
           {/* Card 1: AI Visibility Score */}
-          <div className="bg-[#100C0C] rounded-[20px] p-5 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_12px_36px_rgba(255,45,45,0.18)]">
+          <div className="bg-card rounded-[20px] p-5 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-lg">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                 AI Visibility Score
               </span>
-              <span className="p-2 rounded-xl bg-[#250B0B] text-[#FF3B3B] border border-[#FF2D2D]/20">
+              <span className="p-2 rounded-xl bg-burgundy text-[#FF3B3B] border border-[#FF2D2D]/20">
                 <Sparkles size={16} />
               </span>
             </div>
             <div className="flex items-baseline flex-wrap gap-1.5">
-              <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
                 {aiVisibilityScore}%
               </span>
               <span className="text-xs font-bold text-[#22C55E] flex items-center whitespace-nowrap">
                 +4.1% <ArrowUpRight size={12} className="ml-0.5" />
               </span>
             </div>
-            <p className="text-[11px] text-[#71717A] mt-2 font-medium">
+            <p className="text-[11px] text-muted-foreground mt-2 font-medium">
               Weighted AI share of voice
             </p>
           </div>
 
           {/* Card 2: Total Mentions */}
-          <div className="bg-[#100C0C] rounded-[20px] p-5 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_12px_36px_rgba(255,45,45,0.18)]">
+          <div className="bg-card rounded-[20px] p-5 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-lg">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                 Total AI Mentions
               </span>
-              <span className="p-2 rounded-xl bg-[#0B2516] text-[#22C55E] border border-[#22C55E]/20">
+              <span className="p-2 rounded-xl bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/20">
                 <Award size={16} />
               </span>
             </div>
             <div className="flex items-baseline flex-wrap gap-1.5">
-              <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
                 {totalAIMentions}
               </span>
               <span className="text-xs font-bold text-[#22C55E] flex items-center whitespace-nowrap">
                 +18.2% <ArrowUpRight size={12} className="ml-0.5" />
               </span>
             </div>
-            <p className="text-[11px] text-[#71717A] mt-2 font-medium">
+            <p className="text-[11px] text-muted-foreground mt-2 font-medium">
               Direct citations & text mentions
             </p>
           </div>
 
           {/* Card 3: Search Queries */}
-          <div className="bg-[#100C0C] rounded-[20px] p-5 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_12px_36px_rgba(255,45,45,0.18)]">
+          <div className="bg-card rounded-[20px] p-5 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-lg">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                 Search Queries
               </span>
-              <span className="p-2 rounded-xl bg-[#250B0B] text-[#FF3B3B] border border-[#FF2D2D]/20">
+              <span className="p-2 rounded-xl bg-burgundy text-[#FF3B3B] border border-[#FF2D2D]/20">
                 <BarChart3 size={16} />
               </span>
             </div>
             <div className="flex items-baseline flex-wrap gap-1.5">
-              <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
                 {totalTracked}
               </span>
-              <span className="text-xs font-semibold text-[#A1A1AA] whitespace-nowrap">
+              <span className="text-xs font-semibold text-muted-foreground whitespace-nowrap">
                 queries
               </span>
             </div>
-            <p className="text-[11px] text-[#71717A] mt-2 font-medium">
+            <p className="text-[11px] text-muted-foreground mt-2 font-medium">
               Active keyword prompts monitored
             </p>
           </div>
 
           {/* Card 4: AI Engines Covered */}
-          <div className="bg-[#100C0C] rounded-[20px] p-5 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_12px_36px_rgba(255,45,45,0.18)]">
+          <div className="bg-card rounded-[20px] p-5 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-lg">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                 AI Engines Covered
               </span>
-              <span className="p-2 rounded-xl bg-[#250B0B] text-[#FF3B3B] border border-[#FF2D2D]/20">
+              <span className="p-2 rounded-xl bg-burgundy text-[#FF3B3B] border border-[#FF2D2D]/20">
                 <Cpu size={16} />
               </span>
             </div>
             <div className="flex items-baseline flex-wrap gap-1.5">
-              <span className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
                 5/5
               </span>
               <span className="text-xs font-bold text-[#22C55E] whitespace-nowrap">Active</span>
             </div>
-            <p className="text-[11px] text-[#71717A] mt-2 font-medium truncate">
+            <p className="text-[11px] text-muted-foreground mt-2 font-medium truncate">
               AIO, ChatGPT, Gemini, Perplexity, Claude
             </p>
           </div>
 
           {/* Card 5: Competitor Score */}
-          <div className="bg-[#100C0C] rounded-[20px] p-5 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_12px_36px_rgba(255,45,45,0.18)]">
+          <div className="bg-card rounded-[20px] p-5 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-lg">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                 Competitor Score
               </span>
-              <span className="p-2 rounded-xl bg-[#250B0B] text-[#FF3B3B] border border-[#FF2D2D]/20">
+              <span className="p-2 rounded-xl bg-burgundy text-[#FF3B3B] border border-[#FF2D2D]/20">
                 <TrendingUp size={16} />
               </span>
             </div>
@@ -322,18 +322,18 @@ export default function DashboardClientView({
               </span>
               <span className="text-xs font-bold text-[#22C55E] whitespace-nowrap">vs Industry</span>
             </div>
-            <p className="text-[11px] text-[#71717A] mt-2 font-medium">
+            <p className="text-[11px] text-muted-foreground mt-2 font-medium">
               Lead over top 3 competitors
             </p>
           </div>
 
           {/* Card 6: Brand Sentiment */}
-          <div className="bg-[#100C0C] rounded-[20px] p-5 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_12px_36px_rgba(255,45,45,0.18)]">
+          <div className="bg-card rounded-[20px] p-5 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-lg">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-[11px] font-bold text-[#A1A1AA] uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
                 Brand Sentiment
               </span>
-              <span className="p-2 rounded-xl bg-[#0B2516] text-[#22C55E] border border-[#22C55E]/20">
+              <span className="p-2 rounded-xl bg-[#22C55E]/10 text-[#22C55E] border border-[#22C55E]/20">
                 <Smile size={16} />
               </span>
             </div>
@@ -341,9 +341,9 @@ export default function DashboardClientView({
               <span className="text-2xl sm:text-3xl font-black text-[#22C55E] tracking-tight">
                 94.2%
               </span>
-              <span className="text-xs font-semibold text-[#A1A1AA] whitespace-nowrap">Positive</span>
+              <span className="text-xs font-semibold text-muted-foreground whitespace-nowrap">Positive</span>
             </div>
-            <p className="text-[11px] text-[#71717A] mt-2 font-medium">
+            <p className="text-[11px] text-muted-foreground mt-2 font-medium">
               Generative text tone score
             </p>
           </div>
@@ -360,17 +360,17 @@ export default function DashboardClientView({
             />
 
             {/* Mentions by AI Platform Grid */}
-            <div className="bg-[#100C0C] rounded-[20px] p-6 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_15px_40px_rgba(255,45,45,0.15)]">
+            <div className="bg-card rounded-[20px] p-6 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-md">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h2 className="text-base font-bold text-white tracking-tight">
+                  <h2 className="text-base font-bold text-foreground tracking-tight">
                     Mentions by AI Platform
                   </h2>
-                  <p className="text-xs text-[#A1A1AA] mt-0.5 font-medium">
+                  <p className="text-xs text-muted-foreground mt-0.5 font-medium">
                     Direct citation frequency breakdown across top LLMs & Search engines
                   </p>
                 </div>
-                <span className="text-xs font-bold text-[#FF3B3B] bg-[#250B0B] border border-[#FF2D2D]/30 px-3 py-1 rounded-full">
+                <span className="text-xs font-bold text-[#FF2D2D] bg-burgundy border border-[#FF2D2D]/30 px-3 py-1 rounded-full">
                   5 Engines Active
                 </span>
               </div>
@@ -383,13 +383,13 @@ export default function DashboardClientView({
                   { name: "Perplexity", count: Math.round(totalAIMentions * 0.10), share: "10%", color: "bg-amber-500" },
                   { name: "Claude 3.5", count: Math.round(totalAIMentions * 0.06), share: "6%", color: "bg-[#EF4444]" },
                 ].map((engine) => (
-                  <div key={engine.name} className="p-3.5 rounded-xl bg-[#151010] border border-white/10 hover:border-[#FF2D2D]/30 transition-colors">
+                  <div key={engine.name} className="p-3.5 rounded-xl bg-muted-bg border border-border hover:border-[#FF2D2D]/30 transition-colors">
                     <div className="flex items-center justify-between mb-2">
                       <span className={`w-2.5 h-2.5 rounded-full ${engine.color}`} />
-                      <span className="text-[10px] font-bold text-[#A1A1AA]">{engine.share}</span>
+                      <span className="text-[10px] font-bold text-muted-foreground">{engine.share}</span>
                     </div>
-                    <p className="text-xs font-bold text-white truncate">{engine.name}</p>
-                    <p className="text-base font-black text-white mt-1">{engine.count}</p>
+                    <p className="text-xs font-bold text-foreground truncate">{engine.name}</p>
+                    <p className="text-base font-black text-foreground mt-1">{engine.count}</p>
                   </div>
                 ))}
               </div>
@@ -399,12 +399,12 @@ export default function DashboardClientView({
           {/* Competitor Comparison & Monthly Analytics (4 Cols) */}
           <div className="lg:col-span-4 space-y-6">
             {/* Competitor Share-of-Voice */}
-            <div className="bg-[#100C0C] rounded-[20px] p-6 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_15px_40px_rgba(255,45,45,0.15)]">
+            <div className="bg-card rounded-[20px] p-6 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-md">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="text-base font-bold text-white tracking-tight">
+                <h2 className="text-base font-bold text-foreground tracking-tight">
                   Competitor Comparison
                 </h2>
-                <Link href="/dashboard/competitors" className="text-xs font-bold text-[#FF3B3B] hover:underline">
+                <Link href="/dashboard/competitors" className="text-xs font-bold text-[#FF2D2D] hover:underline">
                   Details →
                 </Link>
               </div>
@@ -412,40 +412,40 @@ export default function DashboardClientView({
               <div className="space-y-4">
                 <div>
                   <div className="flex justify-between text-xs font-medium mb-1.5">
-                    <span className="text-white font-bold">Your Brand Portfolio</span>
-                    <span className="text-[#FF3B3B] font-bold">{aiVisibilityScore}%</span>
+                    <span className="text-foreground font-bold">Your Brand Portfolio</span>
+                    <span className="text-[#FF2D2D] font-bold">{aiVisibilityScore}%</span>
                   </div>
-                  <div className="w-full bg-[#151010] h-2.5 rounded-full overflow-hidden border border-white/5">
-                    <div className="bg-[#FF2D2D] h-full rounded-full transition-all duration-500 shadow-[0_0_10px_rgba(255,45,45,0.5)]" style={{ width: `${aiVisibilityScore}%` }} />
+                  <div className="w-full bg-muted-bg h-2.5 rounded-full overflow-hidden border border-border">
+                    <div className="bg-[#FF2D2D] h-full rounded-full transition-all duration-500 shadow-xs" style={{ width: `${aiVisibilityScore}%` }} />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-medium mb-1.5">
-                    <span className="text-[#A1A1AA] font-semibold">Industry Leader (Avg)</span>
-                    <span className="text-[#A1A1AA] font-bold">62.1%</span>
+                    <span className="text-muted-foreground font-semibold">Industry Leader (Avg)</span>
+                    <span className="text-muted-foreground font-bold">62.1%</span>
                   </div>
-                  <div className="w-full bg-[#151010] h-2.5 rounded-full overflow-hidden border border-white/5">
+                  <div className="w-full bg-muted-bg h-2.5 rounded-full overflow-hidden border border-border">
                     <div className="bg-purple-500 h-full rounded-full transition-all duration-500" style={{ width: `62.1%` }} />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-medium mb-1.5">
-                    <span className="text-[#A1A1AA] font-semibold">Top Competitor</span>
-                    <span className="text-[#A1A1AA] font-bold">48.5%</span>
+                    <span className="text-muted-foreground font-semibold">Top Competitor</span>
+                    <span className="text-muted-foreground font-bold">48.5%</span>
                   </div>
-                  <div className="w-full bg-[#151010] h-2.5 rounded-full overflow-hidden border border-white/5">
+                  <div className="w-full bg-muted-bg h-2.5 rounded-full overflow-hidden border border-border">
                     <div className="bg-[#71717A] h-full rounded-full transition-all duration-500" style={{ width: `48.5%` }} />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-medium mb-1.5">
-                    <span className="text-[#A1A1AA] font-semibold">Secondary Challenger</span>
-                    <span className="text-[#A1A1AA] font-bold">34.2%</span>
+                    <span className="text-muted-foreground font-semibold">Secondary Challenger</span>
+                    <span className="text-muted-foreground font-bold">34.2%</span>
                   </div>
-                  <div className="w-full bg-[#151010] h-2.5 rounded-full overflow-hidden border border-white/5">
+                  <div className="w-full bg-muted-bg h-2.5 rounded-full overflow-hidden border border-border">
                     <div className="bg-[#3F3F46] h-full rounded-full transition-all duration-500" style={{ width: `34.2%` }} />
                   </div>
                 </div>
@@ -453,23 +453,23 @@ export default function DashboardClientView({
             </div>
 
             {/* Monthly Analytics & Traffic Overview */}
-            <div className="bg-[#100C0C] rounded-[20px] p-6 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_15px_40px_rgba(255,45,45,0.15)]">
-              <h2 className="text-base font-bold text-white tracking-tight mb-4">
+            <div className="bg-card rounded-[20px] p-6 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-md">
+              <h2 className="text-base font-bold text-foreground tracking-tight mb-4">
                 Traffic & Referral Analytics
               </h2>
 
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-3.5 bg-[#151010] border border-white/10 rounded-xl">
-                  <p className="text-[10px] font-bold text-[#A1A1AA] uppercase tracking-wider">Est. AI Referrals</p>
-                  <p className="text-lg font-black text-white mt-1">12,480</p>
+                <div className="p-3.5 bg-muted-bg border border-border rounded-xl">
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Est. AI Referrals</p>
+                  <p className="text-lg font-black text-foreground mt-1">12,480</p>
                   <span className="text-[10px] font-bold text-[#22C55E] flex items-center mt-1">
                     +24.5% MoM <ArrowUpRight size={10} />
                   </span>
                 </div>
 
-                <div className="p-3.5 bg-[#151010] border border-white/10 rounded-xl">
-                  <p className="text-[10px] font-bold text-[#A1A1AA] uppercase tracking-wider">Organic Clicks</p>
-                  <p className="text-lg font-black text-white mt-1">48,920</p>
+                <div className="p-3.5 bg-muted-bg border border-border rounded-xl">
+                  <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Organic Clicks</p>
+                  <p className="text-lg font-black text-foreground mt-1">48,920</p>
                   <span className="text-[10px] font-bold text-[#22C55E] flex items-center mt-1">
                     +11.2% MoM <ArrowUpRight size={10} />
                   </span>
@@ -482,17 +482,17 @@ export default function DashboardClientView({
         {/* ── Section 3: Top Performing Keywords & Citation Classification ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Top Performing Keywords (6 Cols) */}
-          <div className="lg:col-span-6 bg-[#100C0C] rounded-[20px] p-6 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_15px_40px_rgba(255,45,45,0.15)]">
+          <div className="lg:col-span-6 bg-card rounded-[20px] p-6 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-md">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-bold text-white tracking-tight">
+                <h2 className="text-base font-bold text-foreground tracking-tight">
                   Top Performing Keywords
                 </h2>
-                <p className="text-xs text-[#A1A1AA] mt-0.5 font-medium">
+                <p className="text-xs text-muted-foreground mt-0.5 font-medium">
                   Keywords with active AI citations and top organic SERP authority
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#22C55E] bg-[#0B2516] border border-[#22C55E]/30 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/30 px-3 py-1 rounded-full">
                 Winning
               </span>
             </div>
@@ -501,18 +501,18 @@ export default function DashboardClientView({
               {results.filter(r => r.client_cited || r.gap_label === "aligned" || r.gap_label === "geo_cited").slice(0, 5).map((item, idx) => {
                 const client = clientMap.get(item.client_id);
                 return (
-                  <div key={idx} className="flex items-center justify-between p-3.5 rounded-xl border border-white/10 bg-[#151010] hover:bg-[#1A1414] transition-colors">
+                  <div key={idx} className="flex items-center justify-between p-3.5 rounded-xl border border-border bg-muted-bg hover:bg-muted-bg/70 transition-colors">
                     <div className="min-w-0 flex-1 pr-3">
-                      <p className="text-xs font-bold text-white truncate">{item.keyword}</p>
-                      <p className="text-[11px] text-[#A1A1AA] mt-0.5 truncate font-medium">{client?.name || "Client Domain"}</p>
+                      <p className="text-xs font-bold text-foreground truncate">{item.keyword}</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5 truncate font-medium">{client?.name || "Client Domain"}</p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
                       {item.rank_position && (
-                        <span className="text-xs font-bold text-[#FF3B3B] bg-[#250B0B] border border-[#FF2D2D]/30 px-2.5 py-0.5 rounded-md">
+                        <span className="text-xs font-bold text-[#FF2D2D] bg-burgundy border border-[#FF2D2D]/30 px-2.5 py-0.5 rounded-md">
                           #{item.rank_position}
                         </span>
                       )}
-                      <span className="text-xs font-bold text-[#22C55E] bg-[#0B2516] border border-[#22C55E]/30 px-2.5 py-0.5 rounded-md uppercase">
+                      <span className="text-xs font-bold text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/30 px-2.5 py-0.5 rounded-md uppercase">
                         Cited ★
                       </span>
                     </div>
@@ -520,29 +520,29 @@ export default function DashboardClientView({
                 );
               })}
               {results.filter(r => r.client_cited || r.gap_label === "aligned" || r.gap_label === "geo_cited").length === 0 && (
-                <p className="text-xs text-[#71717A] italic py-6 text-center">No winning keyword citations captured yet.</p>
+                <p className="text-xs text-muted-foreground italic py-6 text-center">No winning keyword citations captured yet.</p>
               )}
             </div>
           </div>
 
           {/* AI Citation Classification Breakdown (6 Cols) */}
-          <div className="lg:col-span-6 bg-[#100C0C] rounded-[20px] p-6 border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_15px_40px_rgba(255,45,45,0.15)]">
+          <div className="lg:col-span-6 bg-card rounded-[20px] p-6 border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-md">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h2 className="text-base font-bold text-white tracking-tight">
+                <h2 className="text-base font-bold text-foreground tracking-tight">
                   AI Citation Classification Breakdown
                 </h2>
-                <p className="text-xs text-[#A1A1AA] mt-0.5 font-medium">
+                <p className="text-xs text-muted-foreground mt-0.5 font-medium">
                   Share of queries grouped by citation type and GEO gap status
                 </p>
               </div>
-              <span className="text-xs font-semibold text-[#A1A1AA] bg-[#151010] border border-white/10 rounded-full px-3 py-1">
+              <span className="text-xs font-semibold text-muted-foreground bg-muted-bg border border-border rounded-full px-3 py-1">
                 {totalTracked} Evaluated
               </span>
             </div>
 
             {/* Segmented Bar */}
-            <div className="w-full h-3 rounded-full bg-[#151010] flex overflow-hidden gap-0.5 p-0.5 border border-white/10 my-4">
+            <div className="w-full h-3 rounded-full bg-muted-bg flex overflow-hidden gap-0.5 p-0.5 border border-border my-4">
               <div className="h-full bg-[#22C55E] rounded-l-full" style={{ width: `${Math.max(8, Number(winPercent))}%` }} />
               <div className="h-full bg-cyan-500" style={{ width: `${Math.max(8, Number(mentionPercent))}%` }} />
               <div className="h-full bg-amber-500" style={{ width: `${Math.max(8, Number(invisiblePercent))}%` }} />
@@ -550,60 +550,60 @@ export default function DashboardClientView({
             </div>
 
             <div className="grid grid-cols-2 gap-3 mt-4">
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#151010] border border-white/10 text-xs">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-muted-bg border border-border text-xs">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#22C55E]" />
-                  <span className="font-semibold text-[#A1A1AA]">Winning Citations</span>
+                  <span className="font-semibold text-muted-foreground">Winning Citations</span>
                 </div>
-                <span className="font-extrabold text-white">{winning} ({winPercent}%)</span>
+                <span className="font-extrabold text-foreground">{winning} ({winPercent}%)</span>
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#151010] border border-white/10 text-xs">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-muted-bg border border-border text-xs">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-cyan-500" />
-                  <span className="font-semibold text-[#A1A1AA]">Text Mentioned</span>
+                  <span className="font-semibold text-muted-foreground">Text Mentioned</span>
                 </div>
-                <span className="font-extrabold text-white">{mentioned} ({mentionPercent}%)</span>
+                <span className="font-extrabold text-foreground">{mentioned} ({mentionPercent}%)</span>
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#151010] border border-white/10 text-xs">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-muted-bg border border-border text-xs">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
-                  <span className="font-semibold text-[#A1A1AA]">AI Invisible</span>
+                  <span className="font-semibold text-muted-foreground">AI Invisible</span>
                 </div>
-                <span className="font-extrabold text-white">{invisible} ({invisiblePercent}%)</span>
+                <span className="font-extrabold text-foreground">{invisible} ({invisiblePercent}%)</span>
               </div>
 
-              <div className="flex items-center justify-between p-3.5 rounded-xl bg-[#151010] border border-white/10 text-xs">
+              <div className="flex items-center justify-between p-3.5 rounded-xl bg-muted-bg border border-border text-xs">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FF2D2D]" />
-                  <span className="font-semibold text-[#A1A1AA]">Double Loss</span>
+                  <span className="font-semibold text-muted-foreground">Double Loss</span>
                 </div>
-                <span className="font-extrabold text-white">{losing} ({losingPercent}%)</span>
+                <span className="font-extrabold text-foreground">{losing} ({losingPercent}%)</span>
               </div>
             </div>
           </div>
         </div>
 
         {/* ── Section 4: Tracked Queries Table ── */}
-        <div className="bg-[#100C0C] rounded-[20px] border border-white/10 transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_15px_40px_rgba(255,45,45,0.15)] overflow-hidden">
-          <div className="p-6 border-b border-white/10 flex items-center justify-between flex-wrap gap-4">
+        <div className="bg-card rounded-[20px] border border-border transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-md overflow-hidden">
+          <div className="p-6 border-b border-border flex items-center justify-between flex-wrap gap-4">
             <div>
-              <h2 className="text-base font-bold text-white tracking-tight">
+              <h2 className="text-base font-bold text-foreground tracking-tight">
                 Tracked Queries & AI Status Table
               </h2>
-              <p className="text-xs text-[#A1A1AA] mt-0.5 font-medium">
+              <p className="text-xs text-muted-foreground mt-0.5 font-medium">
                 Live audit results across all agency client domains
               </p>
             </div>
-            <span className="text-xs font-semibold text-[#A1A1AA] bg-[#151010] border border-white/10 px-3 py-1 rounded-full">
+            <span className="text-xs font-semibold text-muted-foreground bg-muted-bg border border-border px-3 py-1 rounded-full">
               Showing {Math.min(10, results.length)} of {results.length} snapshots
             </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#151010] border-b border-white/10 text-[#A1A1AA] font-bold uppercase tracking-wider">
+              <thead className="bg-muted-bg border-b border-border text-muted-foreground font-bold uppercase tracking-wider">
                 <tr>
                   <th className="px-6 py-3.5">Keyword Query</th>
                   <th className="px-6 py-3.5">Client Domain</th>
@@ -614,43 +614,43 @@ export default function DashboardClientView({
                   <th className="px-6 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 font-medium">
+              <tbody className="divide-y divide-border font-medium">
                 {results.slice(0, 10).map((row, idx) => {
                   const client = clientMap.get(row.client_id);
                   const isWin = row.client_cited || row.gap_label === "aligned" || row.gap_label === "geo_cited";
                   const isMention = row.mentioned_in_text || row.gap_label.includes("mention");
                   return (
-                    <tr key={idx} className="hover:bg-[#151010] transition-colors">
-                      <td className="px-6 py-4 font-bold text-white">{row.keyword}</td>
-                      <td className="px-6 py-4 text-[#A1A1AA] font-medium">{client?.name || "—"}</td>
+                    <tr key={idx} className="hover:bg-muted-bg/50 transition-colors">
+                      <td className="px-6 py-4 font-bold text-foreground">{row.keyword}</td>
+                      <td className="px-6 py-4 text-muted-foreground font-medium">{client?.name || "—"}</td>
                       <td className="px-6 py-4">
-                        <span className="uppercase font-mono text-[10px] font-bold text-[#A1A1AA] bg-[#151010] border border-white/10 rounded-full px-2.5 py-0.5">
+                        <span className="uppercase font-mono text-[10px] font-bold text-muted-foreground bg-muted-bg border border-border rounded-full px-2.5 py-0.5">
                           {row.track_type}
                         </span>
                       </td>
                       <td className="px-6 py-4">
                         {row.rank_position ? (
-                          <span className="font-bold text-[#FF3B3B] bg-[#250B0B] rounded-full px-2.5 py-0.5 border border-[#FF2D2D]/30">
+                          <span className="font-bold text-[#FF2D2D] bg-burgundy rounded-full px-2.5 py-0.5 border border-[#FF2D2D]/30">
                             #{row.rank_position}
                           </span>
                         ) : (
-                          <span className="text-[#71717A]">—</span>
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
                         {row.aio_present ? (
-                          <span className="text-[#22C55E] bg-[#0B2516] rounded-full px-2.5 py-0.5 border border-[#22C55E]/30 font-bold">
+                          <span className="text-[#22C55E] bg-[#22C55E]/10 rounded-full px-2.5 py-0.5 border border-[#22C55E]/30 font-bold">
                             Present
                           </span>
                         ) : (
-                          <span className="text-[#71717A]">Not Triggered</span>
+                          <span className="text-muted-foreground">Not Triggered</span>
                         )}
                       </td>
                       <td className="px-6 py-4">
                         <span className={`px-2.5 py-0.5 rounded-full font-bold ${
-                          isWin ? "text-[#22C55E] bg-[#0B2516] border border-[#22C55E]/30" :
-                          isMention ? "text-cyan-400 bg-cyan-950/60 border border-cyan-500/30" :
-                          "text-amber-400 bg-amber-950/60 border border-amber-500/30"
+                          isWin ? "text-[#22C55E] bg-[#22C55E]/10 border border-[#22C55E]/30" :
+                          isMention ? "text-cyan-500 bg-cyan-500/10 border border-cyan-500/30" :
+                          "text-amber-500 bg-amber-500/10 border border-amber-500/30"
                         }`}>
                           {row.gap_label.replace(/_/g, " ")}
                         </span>
@@ -659,7 +659,7 @@ export default function DashboardClientView({
                         {client && (
                           <Link
                             href={`/dashboard/clients/${client.id}`}
-                            className="text-[#FF3B3B] font-bold hover:underline inline-flex items-center gap-1"
+                            className="text-[#FF2D2D] font-bold hover:underline inline-flex items-center gap-1"
                           >
                             <span>View</span>
                             <ChevronRight size={12} />
@@ -671,7 +671,7 @@ export default function DashboardClientView({
                 })}
                 {results.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="px-6 py-8 text-center text-[#71717A] italic">
+                    <td colSpan={7} className="px-6 py-8 text-center text-muted-foreground italic">
                       No search results recorded yet. Add keywords and run audits to populate table.
                     </td>
                   </tr>
@@ -685,25 +685,25 @@ export default function DashboardClientView({
         <div>
           <div className="flex items-center justify-between mb-5 flex-wrap gap-4">
             <div>
-              <h2 className="text-lg font-bold text-white tracking-tight flex items-center gap-2">
+              <h2 className="text-lg font-bold text-foreground tracking-tight flex items-center gap-2">
                 <span>Client Portfolio</span>
-                <span className="text-xs text-[#A1A1AA] font-normal">({clientList.length} domains tracked)</span>
+                <span className="text-xs text-muted-foreground font-normal">({clientList.length} domains tracked)</span>
               </h2>
-              <p className="text-xs text-[#A1A1AA] mt-0.5 font-medium">
+              <p className="text-xs text-muted-foreground mt-0.5 font-medium">
                 Individual brand authority cards tracking citation health and keyword gaps
               </p>
             </div>
 
             <div className="flex items-center gap-3">
               {!isSuperAdmin && typeof maxClients === "number" && (
-                <span className="text-xs text-[#A1A1AA] bg-[#151010] border border-white/10 rounded-full px-3 py-1 font-semibold">
-                  <strong className="text-white">{clientList.length}</strong> of {maxClients} slots used
+                <span className="text-xs text-muted-foreground bg-muted-bg border border-border rounded-full px-3 py-1 font-semibold">
+                  <strong className="text-foreground">{clientList.length}</strong> of {maxClients} slots used
                 </span>
               )}
 
               <Link
                 href="/dashboard/clients/new"
-                className="flex items-center gap-2 rounded-full px-4 py-2 bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white text-xs font-bold shadow-[0_0_16px_rgba(255,45,45,0.35)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+                className="flex items-center gap-2 rounded-full px-4 py-2 bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white text-xs font-bold shadow-sm transition-all hover:scale-[1.02] active:scale-[0.98]"
               >
                 <Plus size={15} />
                 <span>ADD CLIENT</span>
@@ -712,15 +712,15 @@ export default function DashboardClientView({
           </div>
 
           {clientList.length === 0 ? (
-            <div className="rounded-[20px] border border-dashed border-white/15 bg-[#100C0C] p-12 text-center shadow-[0_15px_40px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-[#FF2D2D]/40">
+            <div className="rounded-[20px] border border-dashed border-border bg-card p-12 text-center shadow-sm transition-all duration-300 hover:border-[#FF2D2D]/40">
               <Sparkles size={36} className="text-[#FF2D2D] mx-auto mb-3" />
-              <p className="text-base font-bold text-white mb-1">Your Portfolio is Empty</p>
-              <p className="text-xs text-[#A1A1AA] max-w-md mx-auto mb-6">
+              <p className="text-base font-bold text-foreground mb-1">Your Portfolio is Empty</p>
+              <p className="text-xs text-muted-foreground max-w-md mx-auto mb-6">
                 Add your first client domain to activate AI Mode monitoring and uncover whether ChatGPT and Gemini are citing your brand.
               </p>
               <Link
                 href="/dashboard/clients/new"
-                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white text-xs font-bold shadow-[0_0_16px_rgba(255,45,45,0.35)] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white text-xs font-bold shadow-sm transition-colors"
               >
                 <Plus size={15} /> Add First Client Domain
               </Link>
@@ -735,31 +735,31 @@ export default function DashboardClientView({
                   <Link
                     key={client.id}
                     href={`/dashboard/clients/${client.id}`}
-                    className="group rounded-[20px] border border-white/10 hover:border-[#FF2D2D]/40 bg-[#100C0C] p-6 transition-all duration-300 block shadow-sm hover:shadow-[0_12px_36px_rgba(255,45,45,0.18)] hover:-translate-y-1"
+                    className="group rounded-[20px] border border-border hover:border-[#FF2D2D]/40 bg-card p-6 transition-all duration-300 block shadow-sm hover:shadow-md hover:-translate-y-1"
                   >
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-[20px] bg-[#250B0B] border border-[#FF2D2D]/30 flex items-center justify-center text-[#FF3B3B] font-black text-xs shadow-xs">
+                        <div className="w-10 h-10 rounded-[20px] bg-burgundy border border-[#FF2D2D]/30 flex items-center justify-center text-[#FF2D2D] font-black text-xs shadow-xs">
                           {client.name.slice(0, 2).toUpperCase()}
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-white group-hover:text-[#FF3B3B] transition-colors truncate max-w-[160px]">
+                          <p className="text-sm font-bold text-foreground group-hover:text-[#FF2D2D] transition-colors truncate max-w-[160px]">
                             {client.name}
                           </p>
-                          <p className="text-[11px] text-[#A1A1AA] truncate max-w-[160px] font-medium">
+                          <p className="text-[11px] text-muted-foreground truncate max-w-[160px] font-medium">
                             {client.website}
                           </p>
                         </div>
                       </div>
 
-                      <span className="rounded-md px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#151010] border border-white/10 text-[#A1A1AA]">
+                      <span className="rounded-md px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-muted-bg border border-border text-muted-foreground">
                         {svc?.short || "SEO/GEO"}
                       </span>
                     </div>
 
-                    <div className="mt-5 pt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] text-[#A1A1AA] font-medium">
-                      <span>Tracked Queries: <strong className="text-white font-extrabold">{clientResults.length}</strong></span>
-                      <span className="text-[#FF3B3B] font-bold group-hover:underline flex items-center gap-0.5">
+                    <div className="mt-5 pt-3.5 border-t border-border flex items-center justify-between text-[11px] text-muted-foreground font-medium">
+                      <span>Tracked Queries: <strong className="text-foreground font-extrabold">{clientResults.length}</strong></span>
+                      <span className="text-[#FF2D2D] font-bold group-hover:underline flex items-center gap-0.5">
                         Dashboard →
                       </span>
                     </div>

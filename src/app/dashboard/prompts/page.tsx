@@ -84,18 +84,18 @@ export default function PromptsPage() {
  };
 
   return (
-    <div className="p-4 sm:p-8 space-y-8 max-w-[1600px] mx-auto font-sans bg-[#080707] text-white min-h-screen">
+    <div className="p-4 sm:p-8 space-y-8 max-w-[1600px] mx-auto font-sans bg-background text-foreground min-h-screen transition-colors">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-[rgba(255,255,255,0.10)]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-border">
         <div className="flex items-center gap-3.5">
-          <div className="w-10 h-10 rounded-xl bg-[#250B0B] border border-[#FF2D2D]/40 flex items-center justify-center shadow-[0_0_15px_rgba(255,45,45,0.25)] shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-burgundy border border-[#FF2D2D]/40 flex items-center justify-center shadow-xs shrink-0">
             <Terminal className="text-[#FF2D2D]" size={22} />
           </div>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
               AI Prompt Management
             </h1>
-            <p className="text-xs sm:text-sm text-[#A1A1AA] mt-0.5 font-medium">
+            <p className="text-xs sm:text-sm text-muted-foreground mt-0.5 font-medium">
               Configure system prompts and evaluation templates for Google AIO, ChatGPT, Gemini, and Perplexity.
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function PromptsPage() {
 
         <button
           onClick={handleSavePrompt}
-          className="flex items-center gap-2 rounded-lg bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white px-5 py-3 text-xs font-bold shadow-[0_0_20px_rgba(255,45,45,0.35)] hover:shadow-[0_0_30px_rgba(255,45,45,0.55)] transition-all hover:-translate-y-0.5 self-start sm:self-auto cursor-pointer"
+          className="flex items-center gap-2 rounded-lg bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white px-5 py-3 text-xs font-bold shadow-sm hover:shadow-md transition-all hover:-translate-y-0.5 self-start sm:self-auto cursor-pointer"
         >
           <Save size={16} />
           <span>Save Changes</span>
@@ -111,7 +111,7 @@ export default function PromptsPage() {
       </div>
 
       {savedSuccess && (
-        <div className="rounded-xl bg-[#22C55E]/10 border border-[#22C55E]/30 p-4 flex items-center gap-2.5 text-[#22C55E] text-xs font-bold shadow-md">
+        <div className="rounded-xl bg-[#22C55E]/10 border border-[#22C55E]/30 p-4 flex items-center gap-2.5 text-[#22C55E] text-xs font-bold shadow-sm">
           <CheckCircle2 size={16} />
           <span>Prompt template successfully saved and updated to latest version!</span>
         </div>
@@ -120,7 +120,7 @@ export default function PromptsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Prompts List Sidebar (4 Cols) */}
         <div className="lg:col-span-4 space-y-3">
-          <h2 className="text-xs font-bold text-[#71717A] uppercase tracking-wider px-1">
+          <h2 className="text-xs font-bold text-muted-foreground uppercase tracking-wider px-1">
             Engine Templates
           </h2>
 
@@ -133,20 +133,20 @@ export default function PromptsPage() {
                   onClick={() => handleSelectPrompt(p)}
                   className={`w-full text-left p-4 rounded-xl border transition-all duration-200 cursor-pointer ${
                     active
-                      ? "bg-[#FF2D2D] border-[#FF2D2D] text-white shadow-[0_0_20px_rgba(255,45,45,0.3)]"
-                      : "bg-[#100C0C] border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,45,45,0.35)] text-white hover:bg-[#151010]"
+                      ? "bg-[#FF2D2D] border-[#FF2D2D] text-white shadow-md"
+                      : "bg-card border-border hover:border-[#FF2D2D]/40 text-foreground hover:bg-muted-bg/50 shadow-xs"
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1.5">
                     <span className={`text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded ${
-                      active ? "bg-white/20 text-white" : "bg-[#0D0909] text-[#A1A1AA] border border-[rgba(255,255,255,0.10)]"
+                      active ? "bg-white/20 text-white" : "bg-muted-bg text-muted-foreground border border-border"
                     }`}>
                       {p.engine}
                     </span>
-                    <span className={`text-[10px] font-mono font-bold ${active ? "text-white/80" : "text-[#71717A]"}`}>{p.version}</span>
+                    <span className={`text-[10px] font-mono font-bold ${active ? "text-white/80" : "text-muted-foreground"}`}>{p.version}</span>
                   </div>
-                  <p className={`text-xs font-extrabold ${active ? "text-white" : "text-white"}`}>{p.name}</p>
-                  <p className={`text-[11px] mt-1.5 line-clamp-2 ${active ? "text-white/90" : "text-[#A1A1AA]"}`}>
+                  <p className={`text-xs font-extrabold ${active ? "text-white" : "text-foreground"}`}>{p.name}</p>
+                  <p className={`text-[11px] mt-1.5 line-clamp-2 ${active ? "text-white/90" : "text-muted-foreground"}`}>
                     {p.template}
                   </p>
                 </button>
@@ -156,19 +156,19 @@ export default function PromptsPage() {
         </div>
 
         {/* Prompt Editor & Simulator (8 Cols) */}
-        <div className="lg:col-span-8 bg-[#100C0C] rounded-xl border border-[rgba(255,255,255,0.10)] p-6 shadow-[0_8px_30px_rgba(0,0,0,0.8)] space-y-6">
-          <div className="flex items-center justify-between border-b border-[rgba(255,255,255,0.08)] pb-4">
+        <div className="lg:col-span-8 bg-card rounded-xl border border-border p-6 shadow-sm space-y-6">
+          <div className="flex items-center justify-between border-b border-border pb-4">
             <div>
               <span className="text-xs font-extrabold text-[#FF2D2D] uppercase tracking-wider">
                 {selectedPrompt.engine}
               </span>
-              <h2 className="text-lg font-extrabold text-white mt-0.5">
+              <h2 className="text-lg font-extrabold text-foreground mt-0.5">
                 {selectedPrompt.name}
               </h2>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold text-[#A1A1AA] bg-[#0D0909] border border-[rgba(255,255,255,0.10)] px-3 py-1 rounded-lg">
+              <span className="text-xs font-mono font-bold text-muted-foreground bg-muted-bg border border-border px-3 py-1 rounded-lg">
                 Version: {selectedPrompt.version}
               </span>
             </div>
@@ -176,14 +176,14 @@ export default function PromptsPage() {
 
           {/* Template Variables Pills */}
           <div>
-            <label className="block text-xs font-bold text-[#71717A] uppercase tracking-wider mb-2.5">
+            <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2.5">
               Supported Prompt Variables
             </label>
             <div className="flex flex-wrap gap-2">
               {selectedPrompt.variables.map((v) => (
                 <span
                   key={v}
-                  className="bg-[#0D0909] text-[#FF2D2D] font-mono text-xs font-bold px-3 py-1.5 rounded-lg border border-[#FF2D2D]/30 shadow-xs"
+                  className="bg-burgundy text-[#FF2D2D] font-mono text-xs font-bold px-3 py-1.5 rounded-lg border border-[#FF2D2D]/30 shadow-xs"
                 >
                   {`{${v}}`}
                 </span>
@@ -193,27 +193,27 @@ export default function PromptsPage() {
 
           {/* Code Textarea Editor */}
           <div>
-            <label className="block text-xs font-bold text-[#71717A] uppercase tracking-wider mb-2.5">
+            <label className="block text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2.5">
               Prompt Instructions & System Persona
             </label>
             <textarea
               rows={8}
               value={editedTemplate}
               onChange={(e) => setEditedTemplate(e.target.value)}
-              className="w-full rounded-xl border border-[rgba(255,255,255,0.12)] bg-[#0E0A0A] p-4 font-mono text-xs text-white focus:outline-none focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 shadow-inner leading-relaxed"
+              className="w-full rounded-xl border border-border bg-muted-bg p-4 font-mono text-xs text-foreground focus:outline-none focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 shadow-xs leading-relaxed"
             />
           </div>
 
           {/* Test Run Simulator */}
-          <div className="p-4 rounded-xl bg-[#0D0909] border border-[rgba(255,255,255,0.10)] flex items-center justify-between flex-wrap gap-3">
+          <div className="p-4 rounded-xl bg-muted-bg border border-border flex items-center justify-between flex-wrap gap-3">
             <div>
-              <p className="text-xs font-extrabold text-white">Run Prompt Test Diagnostic</p>
-              <p className="text-[11px] text-[#A1A1AA] mt-0.5">Simulate this prompt against a test keyword query</p>
+              <p className="text-xs font-extrabold text-foreground">Run Prompt Test Diagnostic</p>
+              <p className="text-[11px] text-muted-foreground mt-0.5">Simulate this prompt against a test keyword query</p>
             </div>
 
             <button
               onClick={() => alert("Prompt test diagnostic executed cleanly!")}
-              className="flex items-center gap-2 rounded-lg bg-[#151010] border border-[rgba(255,255,255,0.12)] hover:border-[#FF2D2D] hover:bg-[#FF2D2D] text-white px-4 py-2.5 text-xs font-bold transition-all cursor-pointer"
+              className="flex items-center gap-2 rounded-lg bg-card border border-border hover:border-[#FF2D2D] hover:bg-[#FF2D2D] text-foreground hover:text-white px-4 py-2.5 text-xs font-bold transition-all cursor-pointer shadow-xs"
             >
               <Play size={14} />
               <span>Simulate Run</span>

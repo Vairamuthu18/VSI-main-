@@ -18,10 +18,10 @@ import { CursorGlow } from "@/components/site/primitives";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground selection:bg-signal/30 selection:text-white">
+    <div className="dark bg-[#080707] text-white relative min-h-screen selection:bg-[#FF2D2D]/30 selection:text-white font-sans">
       <CursorGlow />
       <Nav />
-      <main className="relative z-10">
+      <main className="relative z-10 bg-[#080707] text-white">
         <Hero />
         <TrustedBy />
         <Problem />

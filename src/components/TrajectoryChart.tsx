@@ -44,23 +44,23 @@ export default function TrajectoryChart({ totalKeywords, winningRate, currentRat
   const latestPoint = svgCoords[svgCoords.length - 1];
 
   return (
-    <div className="bg-[#100C0C] rounded-[20px] p-6 border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-[0_20px_50px_rgba(255,45,45,0.15)] relative overflow-hidden">
+    <div className="bg-card rounded-[20px] p-6 border border-border shadow-md transition-all duration-300 hover:-translate-y-[2px] hover:border-[#FF2D2D]/40 hover:shadow-lg relative overflow-hidden">
       {/* Header & Controls */}
       <div className="flex items-center justify-between flex-wrap gap-4 relative z-10">
         <div>
-          <h2 className="text-base font-bold text-white tracking-tight flex items-center gap-2">
+          <h2 className="text-base font-bold text-foreground tracking-tight flex items-center gap-2">
             <span>AI Visibility Trajectory</span>
-            <span className="text-xs bg-[#250B0B] text-[#FF3B3B] border border-[#FF2D2D]/30 rounded-full px-3 py-1 font-bold flex items-center gap-1.5 shadow-[0_0_12px_rgba(255,45,45,0.2)]">
+            <span className="text-xs bg-[#FF2D2D]/10 text-[#FF3B3B] border border-[#FF2D2D]/30 rounded-full px-3 py-1 font-bold flex items-center gap-1.5 shadow-xs">
               <Sparkles size={12} className="text-[#FF2D2D]" /> Live Index
             </span>
           </h2>
-          <p className="text-xs text-[#A1A1AA] mt-1 font-normal">
+          <p className="text-xs text-muted-foreground mt-1 font-normal">
             Aggregate AI citation rate across all tracked client answers over time
           </p>
         </div>
 
         {/* Time Filter Pills */}
-        <div className="flex items-center gap-1 bg-[#0E0A0A] border border-white/10 p-1 rounded-full">
+        <div className="flex items-center gap-1 bg-muted-bg border border-border p-1 rounded-full">
           {timeTabs.map((tab) => {
             const active = activeTab === tab;
             return (
@@ -68,10 +68,10 @@ export default function TrajectoryChart({ totalKeywords, winningRate, currentRat
                 key={tab}
                 onClick={() => setActiveTab(tab)}
                 type="button"
-                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all ${
+                className={`px-3.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
                   active
                     ? "bg-[#FF2D2D] text-white shadow-[0_0_12px_rgba(255,45,45,0.35)]"
-                    : "text-[#A1A1AA] hover:text-white hover:bg-white/5"
+                    : "text-muted-foreground hover:text-foreground hover:bg-card"
                 }`}
               >
                 {tab}
@@ -91,10 +91,10 @@ export default function TrajectoryChart({ totalKeywords, winningRate, currentRat
             top: `${Math.max(10, (latestPoint.y / chartHeight) * 100 - 32)}%`,
           }}
         >
-          <div className="bg-[#151010] border border-[#FF2D2D]/40 px-3.5 py-2 rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.8)] flex flex-col items-center">
-            <span className="text-[10px] uppercase font-extrabold text-[#A1A1AA] tracking-wider">AI Citation Share</span>
+          <div className="bg-card border border-[#FF2D2D]/40 px-3.5 py-2 rounded-xl shadow-xl flex flex-col items-center">
+            <span className="text-[10px] uppercase font-extrabold text-muted-foreground tracking-wider">AI Citation Share</span>
             <div className="flex items-baseline gap-1.5 mt-0.5">
-              <span className="text-base font-black text-white">{baseRate.toFixed(1)}%</span>
+              <span className="text-base font-black text-foreground">{baseRate.toFixed(1)}%</span>
               <span className="text-xs font-bold text-[#22C55E] flex items-center">
                 +4.1% <ArrowUpRight size={12} />
               </span>
@@ -120,7 +120,7 @@ export default function TrajectoryChart({ totalKeywords, winningRate, currentRat
                 y1={chartHeight * ratio}
                 x2={chartWidth}
                 y2={chartHeight * ratio}
-                stroke="rgba(255, 255, 255, 0.07)"
+                stroke="var(--border)"
                 strokeDasharray="4 4"
               />
             ))}
@@ -147,8 +147,8 @@ export default function TrajectoryChart({ totalKeywords, winningRate, currentRat
                 r={i === svgCoords.length - 1 ? "5" : "3"}
                 className={
                   i === svgCoords.length - 1
-                    ? "fill-[#FF2D2D] stroke-[#100C0C] stroke-2"
-                    : "fill-[#100C0C] stroke-[#FF2D2D] stroke-2 hover:r-4 transition-all"
+                    ? "fill-[#FF2D2D] stroke-card stroke-2"
+                    : "fill-card stroke-[#FF2D2D] stroke-2 hover:r-4 transition-all"
                 }
               />
             ))}
@@ -168,7 +168,7 @@ export default function TrajectoryChart({ totalKeywords, winningRate, currentRat
         </div>
 
         {/* X-axis time labels */}
-        <div className="flex items-center justify-between text-[11px] font-medium text-[#A1A1AA] mt-2 pt-2 border-t border-white/10 px-2">
+        <div className="flex items-center justify-between text-[11px] font-medium text-muted-foreground mt-2 pt-2 border-t border-border px-2">
           <span>04:00</span>
           <span>09:00</span>
           <span>14:00</span>
