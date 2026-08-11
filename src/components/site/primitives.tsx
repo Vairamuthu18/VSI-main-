@@ -94,34 +94,42 @@ export function CursorGlow() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed z-0 hidden h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-40 blur-[120px] md:block"
+      className="pointer-events-none fixed z-0 hidden h-[550px] w-[550px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30 blur-[130px] md:block"
       style={{
         left: sx,
         top: sy,
         background:
-          "radial-gradient(circle, color-mix(in oklab, var(--signal) 55%, transparent), transparent 65%)",
+          "radial-gradient(circle, rgba(255, 45, 45, 0.45) 0%, rgba(37, 11, 11, 0.2) 50%, transparent 70%)",
       }}
     />
   );
 }
 
 export function Panel({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("panel rounded-md", className)}>{children}</div>;
+  return (
+    <div
+      className={cn(
+        "rounded-xl bg-[#100C0C] border border-[rgba(255,255,255,0.08)] shadow-[0_8px_30px_rgba(0,0,0,0.8)] transition-all duration-200 hover:border-[rgba(255,45,45,0.35)] hover:shadow-[0_0_25px_rgba(255,45,45,0.15)]",
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
 }
 
 export function CTAButtons({ align = "start" }: { align?: "start" | "center" }) {
   return (
-    <div className={cn("flex flex-wrap gap-3", align === "center" && "justify-center")}>
+    <div className={cn("flex flex-wrap gap-4 items-center", align === "center" && "justify-center")}>
       <Link
         href="/auth/login"
-        className="shimmer group inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-transform hover:-translate-y-0.5"
-        style={{ boxShadow: "var(--glow-signal)" }}
+        className="h-[52px] px-7 rounded-lg bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white text-base font-semibold flex items-center justify-center transition-all duration-200 shadow-[0_0_25px_rgba(255,45,45,0.35)] hover:shadow-[0_0_40px_rgba(255,45,45,0.6)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
       >
         Start Free Trial
       </Link>
       <Link
         href="/dashboard"
-        className="inline-flex items-center gap-2 rounded-sm border border-signal/50 bg-signal/10 px-6 py-3 text-sm font-medium text-signal hover:bg-signal/20 transition-colors"
+        className="h-[52px] px-7 rounded-lg border border-[rgba(255,45,45,0.4)] hover:border-[#FF2D2D] bg-[#250B0B]/30 hover:bg-[#FF2D2D] text-[#FF2D2D] hover:text-white text-base font-semibold flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
       >
         Launch Dashboard →
       </Link>

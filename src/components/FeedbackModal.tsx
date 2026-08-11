@@ -332,14 +332,14 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
             onClick={(e) => e.stopPropagation()}
           >
             {/* ── Header ──────────────────────────────────────────────── */}
-            <div className="flex items-center justify-between px-7 pt-6 pb-5 border-b border-border">
-              <h2 className="text-base font-bold text-foreground tracking-tight">Feedback</h2>
+            <div className="flex items-center justify-between px-7 pt-6 pb-5 border-b border-[rgba(255,255,255,0.08)] bg-[#100C0C]">
+              <h2 className="text-lg font-extrabold text-white tracking-tight">Feedback</h2>
               <button
                 ref={closeBtnRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close feedback modal"
-                className="h-8 w-8 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted-bg transition-all"
+                className="h-8 w-8 rounded-lg flex items-center justify-center text-[#71717A] hover:text-white hover:bg-[#151010] transition-all cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -347,20 +347,20 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
 
             {/* ── Scrollable Body ─────────────────────────────────────── */}
             <div
-              className="px-7 py-5 space-y-6 overflow-y-auto custom-scrollbar"
+              className="px-7 py-5 space-y-6 overflow-y-auto custom-scrollbar bg-[#100C0C] text-white"
               style={{ maxHeight: "calc(100dvh - 180px)" }}
             >
               {/* ─ Emoji Rating ──────────────────────────────────────── */}
               <div>
-                <p className="text-sm font-bold text-foreground leading-snug">
+                <p className="text-sm sm:text-base font-extrabold text-white leading-snug">
                   How would you rate your experience with SearchIntel?
                 </p>
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-[#A1A1AA] mt-1 font-medium">
                   Your feedback helps us improve SearchIntel for everyone.
                 </p>
 
                 <div
-                  className="flex items-center gap-2 mt-4"
+                  className="flex items-center gap-2.5 mt-4"
                   role="radiogroup"
                   aria-label="Experience rating"
                 >
@@ -378,32 +378,33 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                         onClick={() => setRating(opt.value)}
                         onMouseEnter={() => setHoveredRating(opt.value)}
                         onMouseLeave={() => setHoveredRating(null)}
-                        className="flex flex-col items-center gap-1.5 outline-none"
+                        className="flex flex-col items-center gap-1.5 outline-none cursor-pointer"
                       >
                         <span
-                          className="flex items-center justify-center rounded-2xl cursor-pointer transition-all duration-150"
+                          className="flex items-center justify-center rounded-xl cursor-pointer transition-all duration-150 border"
                           style={{
                             fontSize: "26px",
                             lineHeight: 1,
                             padding: "10px",
-                            transform: sel || hov ? "scale(1.2)" : "scale(1)",
+                            transform: sel || hov ? "scale(1.15)" : "scale(1)",
+                            borderColor: sel ? "#FF2D2D" : hov ? "rgba(255,45,45,0.4)" : "rgba(255,255,255,0.08)",
                             boxShadow: sel
-                              ? "0 0 0 2.5px #f59e0b, 0 4px 16px rgba(245,158,11,0.3)"
+                              ? "0 0 15px rgba(255,45,45,0.35)"
                               : hov
-                              ? "0 4px 14px rgba(245,158,11,0.2)"
+                              ? "0 0 10px rgba(255,45,45,0.2)"
                               : "none",
                             background: sel
-                              ? "rgba(245,158,11,0.13)"
+                              ? "#250B0B"
                               : hov
-                              ? "rgba(245,158,11,0.07)"
-                              : "transparent",
+                              ? "#151010"
+                              : "#0D0909",
                           }}
                         >
                           {opt.emoji}
                         </span>
                         <span
-                          className="text-[10px] font-semibold transition-colors"
-                          style={{ color: sel ? "#f59e0b" : "var(--color-muted-foreground, #888)" }}
+                          className="text-[10px] font-bold transition-colors"
+                          style={{ color: sel ? "#FF2D2D" : "#71717A" }}
                         >
                           {opt.label}
                         </span>
@@ -415,20 +416,20 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
 
               {/* ─ Comment ───────────────────────────────────────────── */}
               <div>
-                <label htmlFor="vsi-feedback-comment" className="block text-sm font-bold text-foreground mb-2">
+                <label htmlFor="vsi-feedback-comment" className="block text-xs font-bold text-[#71717A] uppercase tracking-wider mb-2">
                   Your feedback
                 </label>
 
                 {/* Rich Toolbar */}
-                <div className="flex items-center gap-0.5 flex-wrap px-2 py-1.5 bg-muted-bg rounded-t-xl border border-border border-b-0">
+                <div className="flex items-center gap-0.5 flex-wrap px-2 py-1.5 bg-[#0D0909] rounded-t-xl border border-[rgba(255,255,255,0.10)] border-b-0">
                   <ToolbarBtn onClick={() => wrapSelection("**")}  title="Bold">       <Bold         size={12} /></ToolbarBtn>
                   <ToolbarBtn onClick={() => wrapSelection("_")}   title="Italic">     <Italic       size={12} /></ToolbarBtn>
                   <ToolbarBtn onClick={() => wrapSelection("__")}  title="Underline">  <Underline    size={12} /></ToolbarBtn>
-                  <div className="w-px h-4 bg-border mx-1" aria-hidden />
+                  <div className="w-px h-4 bg-[rgba(255,255,255,0.10)] mx-1" aria-hidden />
                   <ToolbarBtn onClick={() => insertAtLineStart("- ")}  title="Bullet List">    <List         size={12} /></ToolbarBtn>
                   <ToolbarBtn onClick={() => insertAtLineStart("1. ")} title="Numbered List">  <ListOrdered  size={12} /></ToolbarBtn>
                   <ToolbarBtn onClick={insertLink}                 title="Insert Link"> <Link2        size={12} /></ToolbarBtn>
-                  <div className="w-px h-4 bg-border mx-1" aria-hidden />
+                  <div className="w-px h-4 bg-[rgba(255,255,255,0.10)] mx-1" aria-hidden />
                   <ToolbarBtn onClick={() => wrapSelection("`")}   title="Code">        <Code2        size={12} /></ToolbarBtn>
                   <ToolbarBtn onClick={() => insertAtLineStart("> ")} title="Quote">   <Quote        size={12} /></ToolbarBtn>
                   <ToolbarBtn onClick={insertHR}                   title="Divider">    <Minus        size={12} /></ToolbarBtn>
@@ -444,13 +445,13 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                   placeholder="Tell us what you liked, what didn't work, or how we can improve..."
                   rows={5}
                   aria-describedby="vsi-char-count"
-                  className="w-full rounded-b-xl border border-border bg-background px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/30 focus:border-amber-500 resize-none transition-all"
+                  className="w-full rounded-b-xl border border-[rgba(255,255,255,0.12)] bg-[#0E0A0A] px-4 py-3 text-xs text-white placeholder:text-[#71717A] focus:outline-none focus:ring-2 focus:ring-[#FF2D2D]/20 focus:border-[#FF2D2D] resize-none transition-all font-medium"
                 />
 
-                <div className="flex items-center justify-between mt-1" id="vsi-char-count">
-                  <span className="text-[11px] text-muted-foreground">
+                <div className="flex items-center justify-between mt-1.5" id="vsi-char-count">
+                  <span className="text-[11px] text-[#71717A] font-mono">
                     {comment.length > 0 && comment.trim().length < 4 && (
-                      <span className="text-amber-500 font-medium">
+                      <span className="text-[#FF2D2D] font-bold">
                         {4 - comment.trim().length} more character{4 - comment.trim().length !== 1 ? "s" : ""} needed ·{" "}
                       </span>
                     )}
@@ -461,23 +462,23 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
 
               {/* ─ Attachment ─────────────────────────────────────────── */}
               <div>
-                <p className="text-sm font-bold text-foreground mb-2">
+                <p className="text-xs font-bold text-[#71717A] uppercase tracking-wider mb-2">
                   Attachment{" "}
-                  <span className="text-muted-foreground font-normal text-xs">(optional)</span>
+                  <span className="text-[#A1A1AA] font-normal text-[11px] lowercase">(optional)</span>
                 </p>
 
                 {attachment ? (
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-border bg-muted-bg">
-                    <Paperclip size={14} className="text-amber-500 shrink-0" />
-                    <span className="text-sm text-foreground font-medium flex-1 truncate">{attachment.name}</span>
-                    <span className="text-xs text-muted-foreground shrink-0">
+                  <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-[rgba(255,255,255,0.10)] bg-[#0D0909]">
+                    <Paperclip size={14} className="text-[#FF2D2D] shrink-0" />
+                    <span className="text-xs text-white font-medium flex-1 truncate font-mono">{attachment.name}</span>
+                    <span className="text-[11px] text-[#71717A] shrink-0 font-mono">
                       {(attachment.size / 1024).toFixed(0)} KB
                     </span>
                     <button
                       type="button"
                       onClick={() => { setAttachment(null); setFileError(null); }}
                       aria-label="Remove attachment"
-                      className="h-6 w-6 rounded-lg flex items-center justify-center text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-all"
+                      className="h-6 w-6 rounded-lg flex items-center justify-center text-[#71717A] hover:text-rose-400 hover:bg-rose-500/10 transition-all cursor-pointer"
                     >
                       <X size={13} />
                     </button>
@@ -486,11 +487,11 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-dashed border-border hover:border-amber-500 bg-muted-bg/50 hover:bg-amber-500/5 text-sm text-muted-foreground hover:text-amber-600 transition-all group"
+                    className="w-full flex items-center gap-3 px-4 py-3 rounded-xl border border-dashed border-[rgba(255,255,255,0.12)] hover:border-[#FF2D2D]/50 bg-[#0D0909] hover:bg-[#250B0B]/20 text-xs text-[#A1A1AA] hover:text-white transition-all group cursor-pointer"
                   >
-                    <Paperclip size={14} className="shrink-0 group-hover:text-amber-500 transition-colors" />
+                    <Paperclip size={14} className="shrink-0 text-[#FF2D2D] group-hover:scale-110 transition-transform" />
                     <span>Click to attach a file</span>
-                    <span className="ml-auto text-xs text-muted-foreground">PNG, JPG, PDF, TXT · max 10 MB</span>
+                    <span className="ml-auto text-[11px] text-[#71717A] font-mono">PNG, JPG, PDF, TXT · max 10 MB</span>
                   </button>
                 )}
 
@@ -505,7 +506,7 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                 />
 
                 {fileError && (
-                  <p className="mt-2 text-xs text-red-500 flex items-center gap-1.5">
+                  <p className="mt-2 text-xs text-rose-400 flex items-center gap-1.5 font-bold">
                     <AlertCircle size={12} /> {fileError}
                   </p>
                 )}
@@ -513,12 +514,12 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
             </div>
 
             {/* ── Footer ──────────────────────────────────────────────── */}
-            <div className="flex items-center justify-end gap-3 px-7 py-4 border-t border-border bg-muted-bg/40">
+            <div className="flex items-center justify-end gap-3 px-7 py-4 border-t border-[rgba(255,255,255,0.08)] bg-[#0D0909]">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="px-4 py-2 rounded-xl text-sm font-semibold text-foreground border border-border hover:bg-muted-bg transition-all disabled:opacity-50"
+                className="px-5 py-2.5 rounded-lg text-xs font-bold text-white border border-[rgba(255,255,255,0.10)] bg-[#0D0909] hover:bg-[#151010] transition-all disabled:opacity-50 cursor-pointer"
               >
                 Cancel
               </button>
@@ -527,7 +528,7 @@ export default function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                 onClick={handleSubmit}
                 disabled={!canSubmit}
                 aria-disabled={!canSubmit}
-                className="flex items-center gap-2 px-5 py-2 rounded-xl text-sm font-bold text-white bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-sm shadow-amber-500/30"
+                className="flex items-center gap-2 px-6 py-2.5 rounded-lg text-xs font-bold text-white bg-[#FF2D2D] hover:bg-[#FF3B3B] disabled:opacity-40 disabled:cursor-not-allowed transition-all shadow-[0_0_20px_rgba(255,45,45,0.35)] hover:shadow-[0_0_30px_rgba(255,45,45,0.55)] cursor-pointer"
               >
                 {submitting ? (
                   <>

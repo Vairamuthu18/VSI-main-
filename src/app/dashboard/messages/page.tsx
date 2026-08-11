@@ -116,7 +116,7 @@ export default function MessagesPage() {
   };
 
   return (
-    <div className="flex h-[calc(100vh-64px)] bg-slate-950 dark:bg-[#121217] overflow-hidden relative">
+    <div className="flex h-[calc(100vh-64px)] bg-[#080707] font-sans text-white overflow-hidden relative">
       {/* Toast Notification Banner */}
       <AnimatePresence>
         {toastMessage && (
@@ -124,7 +124,7 @@ export default function MessagesPage() {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="absolute top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-emerald-500 text-white font-semibold text-sm shadow-xl flex items-center gap-3"
+            className="absolute top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#22C55E] text-white font-bold text-xs shadow-xl flex items-center gap-3"
           >
             <CheckCircle2 size={18} />
             <span>{typeof toastMessage === "string" ? toastMessage : toastMessage.text}</span>
@@ -141,11 +141,11 @@ export default function MessagesPage() {
       </AnimatePresence>
 
       {/* Sidebar Navigation */}
-      <aside className="w-64 border-r border-slate-800 dark:border-border/50 hidden md:flex flex-col bg-slate-900/50 dark:bg-[#1E1E23]/30">
+      <aside className="w-64 border-r border-[rgba(255,255,255,0.08)] hidden md:flex flex-col bg-[#0D0909]">
         <div className="p-4">
           <button 
             onClick={handleOpenNewCompose}
-            className="w-full flex items-center justify-center gap-2 py-3 bg-[#FF6B00] hover:bg-[#FF6B00]/90 text-white font-bold rounded-[16px] shadow-lg shadow-[#FF6B00]/20 transition-all hover:-translate-y-0.5"
+            className="w-full flex items-center justify-center gap-2 py-3 bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white font-extrabold rounded-xl shadow-[0_0_20px_rgba(255,45,45,0.35)] hover:shadow-[0_0_30px_rgba(255,45,45,0.55)] transition-all hover:-translate-y-0.5 cursor-pointer text-xs uppercase tracking-wider"
           >
             <Plus size={18} />
             Compose Message
@@ -160,19 +160,19 @@ export default function MessagesPage() {
               <button
                 key={folder.id}
                 onClick={() => setActiveFolder(folder.id)}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                   isActive 
-                    ? "bg-[#FF6B00]/10 text-[#FF6B00]" 
-                    : "text-slate-400 hover:bg-slate-800 dark:hover:bg-card hover:text-white dark:hover:text-foreground"
+                    ? "bg-[#250B0B] text-[#FF2D2D] border border-[#FF2D2D]/30 shadow-sm" 
+                    : "text-[#A1A1AA] hover:bg-[#151010] hover:text-white"
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <Icon size={18} className={isActive ? "text-[#FF6B00]" : "text-slate-400"} />
+                  <Icon size={18} className={isActive ? "text-[#FF2D2D]" : "text-[#71717A]"} />
                   {folder.label}
                 </div>
                 {folder.badge !== undefined && folder.badge > 0 && (
-                  <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                    isActive ? "bg-[#FF6B00] text-white" : "bg-slate-800 dark:bg-card text-slate-300 dark:text-muted-foreground"
+                  <span className={`text-[11px] font-extrabold px-2 py-0.5 rounded-full font-mono ${
+                    isActive ? "bg-[#FF2D2D] text-white shadow-xs" : "bg-[#100C0C] border border-[rgba(255,255,255,0.08)] text-[#A1A1AA]"
                   }`}>
                     {folder.badge}
                   </span>
@@ -184,17 +184,17 @@ export default function MessagesPage() {
       </aside>
 
       {/* Main Message List */}
-      <main className="flex-1 flex flex-col min-w-0">
+      <main className="flex-1 flex flex-col min-w-0 bg-[#080707]">
         {/* Header Toolbar */}
-        <div className="h-16 border-b border-slate-800 dark:border-border/50 flex items-center px-4 sm:px-6 justify-between shrink-0 bg-slate-900/80 dark:bg-[#121217]/80 backdrop-blur-md gap-3">
+        <div className="h-16 border-b border-[rgba(255,255,255,0.08)] flex items-center px-4 sm:px-6 justify-between shrink-0 bg-[#080707]/95 backdrop-blur-md gap-3">
           <div className="flex-1 max-w-md relative">
-            <SearchIcon size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-muted-foreground" />
+            <SearchIcon size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#71717A]" />
             <input 
               type="text" 
               placeholder={`Search in ${activeFolder}...`} 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-slate-900 dark:bg-[#1E1E23] border border-slate-800 dark:border-border/50 rounded-full pl-9 pr-4 py-2 text-sm text-foreground outline-none focus:border-[#FF6B00]/50 transition-colors"
+              className="w-full bg-[#0E0A0A] border border-[rgba(255,255,255,0.12)] rounded-lg pl-9 pr-4 py-2 text-xs text-white placeholder:text-[#71717A] outline-none focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 transition-all font-medium"
             />
           </div>
 
@@ -202,7 +202,7 @@ export default function MessagesPage() {
             {/* Sort Toggle */}
             <button
               onClick={() => setSortBy(prev => prev === "newest" ? "oldest" : "newest")}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-900 dark:bg-[#1E1E23] border border-slate-800 dark:border-border/50 text-xs font-semibold text-slate-300 dark:text-muted-foreground hover:text-white dark:hover:text-foreground transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E0A0A] border border-[rgba(255,255,255,0.10)] text-xs font-bold text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
               title="Toggle Sort Order"
             >
               <ArrowUpDown size={14} />
@@ -213,41 +213,41 @@ export default function MessagesPage() {
             <select
               value={filterPriority}
               onChange={(e) => setFilterPriority(e.target.value)}
-              className="bg-slate-900 dark:bg-[#1E1E23] border border-slate-800 dark:border-border/50 rounded-full px-3 py-1.5 text-xs font-semibold text-slate-300 dark:text-muted-foreground outline-none cursor-pointer"
+              className="bg-[#0E0A0A] border border-[rgba(255,255,255,0.10)] rounded-lg px-3 py-1.5 text-xs font-bold text-[#A1A1AA] outline-none cursor-pointer focus:border-[#FF2D2D]"
             >
-              <option value="all">All Priority</option>
-              <option value="high">High Priority</option>
-              <option value="normal">Normal</option>
-              <option value="low">Low</option>
+              <option value="all" className="bg-[#100C0C]">All Priority</option>
+              <option value="high" className="bg-[#100C0C]">High Priority</option>
+              <option value="normal" className="bg-[#100C0C]">Normal</option>
+              <option value="low" className="bg-[#100C0C]">Low</option>
             </select>
 
             {/* Unread Filter Toggle */}
             <button 
               onClick={() => setFilterUnread(!filterUnread)}
-              className={`p-2 rounded-full border transition-colors ${
+              className={`p-2 rounded-lg border transition-all cursor-pointer ${
                 filterUnread 
-                  ? 'bg-[#FF6B00]/10 border-[#FF6B00]/50 text-[#FF6B00]' 
-                  : 'bg-slate-900 dark:bg-[#1E1E23] border-slate-800 dark:border-border/50 text-slate-400 hover:text-white'
+                  ? 'bg-[#250B0B] border-[#FF2D2D]/40 text-[#FF2D2D]' 
+                  : 'bg-[#0E0A0A] border-[rgba(255,255,255,0.10)] text-[#71717A] hover:text-white'
               }`}
               title="Filter unread"
             >
               <Filter size={16} />
             </button>
 
-            <button className="md:hidden p-2 rounded-full bg-[#FF6B00] text-white" onClick={handleOpenNewCompose}>
+            <button className="md:hidden p-2 rounded-lg bg-[#FF2D2D] text-white" onClick={handleOpenNewCompose}>
               <Plus size={16} />
             </button>
           </div>
         </div>
 
         {/* Message List Area */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-[#080707]">
           <div className="max-w-4xl mx-auto">
             {isLoading ? (
               // Loading Skeleton
               <div className="space-y-3">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-20 rounded-[20px] bg-slate-900/60 dark:bg-[#1E1E23]/60 border border-slate-800 dark:border-border/40 animate-pulse p-4" />
+                  <div key={i} className="h-20 rounded-xl bg-[#100C0C] border border-[rgba(255,255,255,0.08)] animate-pulse p-4" />
                 ))}
               </div>
             ) : (
@@ -256,37 +256,37 @@ export default function MessagesPage() {
                   // Custom Empty States for Drafts, Archived, and standard folders
                   <motion.div 
                     initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
-                    className="flex flex-col items-center justify-center py-24 text-center text-slate-400 dark:text-muted-foreground"
+                    className="flex flex-col items-center justify-center py-24 text-center text-[#71717A]"
                   >
                     {activeFolder === "drafts" ? (
                       <>
                         <div className="text-5xl mb-4 select-none">📝</div>
-                        <h3 className="text-xl font-bold text-foreground mb-1">No Drafts</h3>
-                        <p className="text-sm text-slate-400 dark:text-muted-foreground max-w-sm">
+                        <h3 className="text-xl font-extrabold text-white mb-1">No Drafts</h3>
+                        <p className="text-xs text-[#A1A1AA] max-w-sm">
                           Your saved drafts will appear here.
                         </p>
                       </>
                     ) : activeFolder === "archived" ? (
                       <>
                         <div className="text-5xl mb-4 select-none">📦</div>
-                        <h3 className="text-xl font-bold text-foreground mb-1">No Archived Messages</h3>
-                        <p className="text-sm text-slate-400 dark:text-muted-foreground max-w-sm">
+                        <h3 className="text-xl font-extrabold text-white mb-1">No Archived Messages</h3>
+                        <p className="text-xs text-[#A1A1AA] max-w-sm">
                           Archived conversations will appear here.
                         </p>
                       </>
                     ) : activeFolder === "sent" ? (
                       <>
                         <div className="text-5xl mb-4 select-none">📨</div>
-                        <h3 className="text-xl font-bold text-foreground mb-1">No Sent Messages</h3>
-                        <p className="text-sm text-slate-400 dark:text-muted-foreground max-w-sm">
+                        <h3 className="text-xl font-extrabold text-white mb-1">No Sent Messages</h3>
+                        <p className="text-xs text-[#A1A1AA] max-w-sm">
                           Messages you compose and send will appear here.
                         </p>
                       </>
                     ) : (
                       <>
                         <div className="text-5xl mb-4 select-none">📥</div>
-                        <h3 className="text-xl font-bold text-foreground mb-1">No Messages Found</h3>
-                        <p className="text-sm text-slate-400 dark:text-muted-foreground max-w-sm">
+                        <h3 className="text-xl font-extrabold text-white mb-1">No Messages Found</h3>
+                        <p className="text-xs text-[#A1A1AA] max-w-sm">
                           You're all caught up in {activeFolder}.
                         </p>
                       </>
@@ -317,15 +317,15 @@ export default function MessagesPage() {
                           key={msg.id}
                           variants={itemVariants}
                           onClick={() => handleMessageClick(msg)}
-                          className={`group relative flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-[20px] border cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20 ${
+                          className={`group relative flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-xl border cursor-pointer transition-all duration-200 hover:-translate-y-0.5 ${
                             msg.status === "unread" 
-                              ? "bg-slate-900 dark:bg-[#1E1E23] border-[#FF6B00]/30 shadow-md" 
-                              : "bg-slate-900/60 dark:bg-[#1E1E23]/60 border-slate-800 dark:border-border/40 hover:bg-slate-900 dark:hover:bg-[#1E1E23] hover:border-slate-700 dark:hover:border-border/80"
+                              ? "bg-[#100C0C] border-[#FF2D2D]/40 shadow-[0_0_20px_rgba(255,45,45,0.15)]" 
+                              : "bg-[#100C0C] border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,45,45,0.35)] hover:bg-[#151010]"
                           }`}
                         >
                           {/* Unread Bar Indicator */}
                           {msg.status === "unread" && (
-                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-[#FF6B00] rounded-r-full" />
+                            <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-10 bg-[#FF2D2D] rounded-r-full shadow-[0_0_10px_rgba(255,45,45,0.5)]" />
                           )}
 
                           {/* Star / Avatar */}
@@ -335,12 +335,12 @@ export default function MessagesPage() {
                               className={`p-1 rounded-full transition-colors ${
                                 msg.isStarred 
                                   ? 'text-amber-400 hover:text-amber-500' 
-                                  : 'text-slate-500 dark:text-muted-foreground hover:text-amber-400 hover:bg-amber-400/10'
+                                  : 'text-[#71717A] hover:text-amber-400'
                               }`}
                             >
                               <Star size={18} fill={msg.isStarred ? "currentColor" : "none"} />
                             </button>
-                            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-800 to-slate-700 dark:from-muted-bg dark:to-card border border-slate-700 dark:border-border flex items-center justify-center shrink-0 overflow-hidden text-sm font-bold text-slate-300 dark:text-muted-foreground">
+                            <div className="w-10 h-10 rounded-full bg-[#0D0909] border border-[rgba(255,255,255,0.10)] flex items-center justify-center shrink-0 overflow-hidden text-sm font-extrabold text-white">
                               {displayUser?.avatar ? (
                                 <img src={displayUser.avatar} alt={displayUser.name} className="w-full h-full object-cover" />
                               ) : (
@@ -353,7 +353,7 @@ export default function MessagesPage() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center justify-between mb-1 gap-2">
                               <div className="flex items-center gap-2 truncate">
-                                <h4 className={`text-sm truncate ${msg.status === "unread" ? 'font-bold text-foreground' : 'font-semibold text-foreground/80'}`}>
+                                <h4 className={`text-sm truncate ${msg.status === "unread" ? 'font-extrabold text-white' : 'font-bold text-white/90'}`}>
                                   {isDraft 
                                     ? `Draft: ${displayUser?.name || displayUser?.email || 'Recipient'}` 
                                     : activeFolder === "sent" 
@@ -363,39 +363,39 @@ export default function MessagesPage() {
 
                                 {/* Priority Badge */}
                                 {msg.priority === "high" && (
-                                  <span className="px-1.5 py-0.5 rounded bg-rose-500/10 border border-rose-500/20 text-rose-500 text-[10px] font-bold uppercase">
+                                  <span className="px-2 py-0.5 rounded-full bg-[#250B0B] border border-[#FF2D2D]/40 text-[#FF2D2D] text-[10px] font-extrabold uppercase tracking-wider">
                                     High
                                   </span>
                                 )}
                                 {isDraft && (
-                                  <span className="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[10px] font-bold uppercase">
+                                  <span className="px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[10px] font-extrabold uppercase">
                                     Draft
                                   </span>
                                 )}
                               </div>
 
-                              <span className={`text-xs whitespace-nowrap ml-2 flex items-center gap-1 ${msg.status === "unread" ? 'font-bold text-[#FF6B00]' : 'text-slate-400 dark:text-muted-foreground'}`}>
+                              <span className={`text-xs whitespace-nowrap ml-2 flex items-center gap-1 font-mono ${msg.status === "unread" ? 'font-bold text-[#FF2D2D]' : 'text-[#71717A]'}`}>
                                 <Clock size={12} className="opacity-70" />
                                 {formattedDate} {formattedTime}
                               </span>
                             </div>
 
                             <div className="flex items-baseline gap-2">
-                              <span className={`text-sm font-semibold truncate ${msg.status === "unread" ? 'text-foreground' : 'text-slate-300 dark:text-foreground/90'}`}>
+                              <span className={`text-xs sm:text-sm font-bold truncate ${msg.status === "unread" ? 'text-white' : 'text-white/90'}`}>
                                 {msg.subject || "(No Subject)"}
                               </span>
-                              <span className="hidden sm:inline text-xs text-slate-400 dark:text-muted-foreground truncate flex-1">
+                              <span className="hidden sm:inline text-xs text-[#A1A1AA] truncate flex-1 font-medium">
                                 — {msg.preview || "(No content)"}
                               </span>
                             </div>
-                            <span className="sm:hidden text-xs text-slate-400 dark:text-muted-foreground truncate block mt-1">
+                            <span className="sm:hidden text-xs text-[#A1A1AA] truncate block mt-1 font-medium">
                               {msg.preview || "(No content)"}
                             </span>
                           </div>
 
                           {/* Attachment Icon */}
                           {msg.attachments && msg.attachments.length > 0 && (
-                            <div className="absolute right-4 bottom-4 sm:static flex items-center justify-center p-1.5 rounded-full bg-slate-800 dark:bg-card border border-slate-700 dark:border-border text-slate-400 dark:text-muted-foreground" title={`${msg.attachments.length} attachment(s)`}>
+                            <div className="absolute right-4 bottom-4 sm:static flex items-center justify-center p-2 rounded-lg bg-[#0D0909] border border-[rgba(255,255,255,0.10)] text-[#FF2D2D]" title={`${msg.attachments.length} attachment(s)`}>
                               <Paperclip size={14} />
                             </div>
                           )}

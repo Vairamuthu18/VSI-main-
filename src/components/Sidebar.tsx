@@ -180,7 +180,7 @@ export default function Sidebar({
                     href={href}
                     className={`flex items-center justify-between gap-2.5 rounded-[14px] px-4 py-2.5 text-xs transition-all ${
                       active
-                        ? "bg-amber-500 text-white font-bold shadow-sm"
+                        ? "bg-[#FF2D2D] text-white font-bold shadow-[0_0_15px_rgba(255,45,45,0.3)]"
                         : "text-muted-foreground hover:bg-muted-bg hover:text-foreground rounded-[14px] font-medium"
                     }`}
                   >
@@ -219,10 +219,10 @@ export default function Sidebar({
 
           <Link
             href="/dashboard/clients/new"
-            className="mt-2 flex items-center justify-between rounded-xl border border-dashed border-border hover:border-amber-500 bg-card hover:bg-amber-500/10 px-3 py-2 text-xs font-semibold text-foreground hover:text-amber-500 transition-all group"
+            className="mt-2 flex items-center justify-between rounded-xl border border-dashed border-border hover:border-[#FF2D2D] bg-card hover:bg-[#250B0B]/40 px-3 py-2 text-xs font-semibold text-foreground hover:text-[#FF2D2D] transition-all group"
           >
             <span className="flex items-center gap-2">
-              <Plus size={14} className="text-amber-500 group-hover:scale-110 transition-transform" /> Add Client
+              <Plus size={14} className="text-[#FF2D2D] group-hover:scale-110 transition-transform" /> Add Client
             </span>
             <span className="text-[10px] text-muted-foreground font-mono">+</span>
           </Link>

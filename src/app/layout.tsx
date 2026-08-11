@@ -52,21 +52,41 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
- children,
+  children,
 }: Readonly<{
- children: React.ReactNode;
+  children: React.ReactNode;
 }>) {
- return (
- <html
- lang="en"
- className={`${inter.variable} ${outfit.variable} ${geistMono.variable} ${plusJakarta.variable} ${instrumentSerif.variable} h-full antialiased`}
- suppressHydrationWarning
- >
- <body className="min-h-full flex flex-col font-sans bg-background text-foreground transition-colors duration-200" suppressHydrationWarning>
- <ThemeProvider>
- {children}
- </ThemeProvider>
- </body>
- </html>
- );
+  return (
+    <html
+      lang="en"
+      className={`dark ${inter.variable} ${outfit.variable} ${geistMono.variable} ${plusJakarta.variable} ${instrumentSerif.variable} h-full antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('searchintel_theme');
+                  if (saved === 'light') {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.style.colorScheme = 'light';
+                  } else {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.style.colorScheme = 'dark';
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col font-sans bg-background text-foreground transition-colors duration-200" suppressHydrationWarning>
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
 }

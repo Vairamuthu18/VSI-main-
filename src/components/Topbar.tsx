@@ -61,7 +61,7 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
   }, [displayName]);
 
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-3 bg-card/90 backdrop-blur-md border-b border-border transition-colors">
+    <header className="sticky top-0 z-20 flex items-center justify-between gap-4 px-6 py-3 bg-background/95 backdrop-blur-md border-b border-border transition-colors">
       {/* Left: Global Search input */}
       <div className="flex-1 max-w-md relative">
         <div className="relative flex items-center w-full">
@@ -71,7 +71,7 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search keywords, clients, AI citations..."
-            className="w-full bg-muted-bg/40 border border-border rounded-[20px] pl-9 pr-14 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-amber-500 focus:bg-card focus:ring-2 focus:ring-amber-500/10 transition-all shadow-2xs"
+            className="w-full bg-muted-bg border border-border rounded-lg pl-9 pr-14 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[#FF2D2D] focus:ring-2 focus:ring-[#FF2D2D]/20 transition-all shadow-inner"
           />
           {!searchQuery ? (
             <div className="absolute right-3 pointer-events-none hidden sm:flex items-center gap-0.5 text-[10px] font-mono font-semibold text-muted-foreground bg-muted-bg border border-border px-1.5 py-0.5 rounded-md">
@@ -170,41 +170,41 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
           <button
             onClick={() => setShowProfileMenu(!showProfileMenu)}
             type="button"
-            className={`flex items-center gap-2.5 p-1.5 rounded-[20px] hover:bg-muted-bg border border-transparent transition-all cursor-pointer ${
-              showProfileMenu ? "bg-muted-bg border-border ring-2 ring-amber-500/20" : ""
+            className={`flex items-center gap-2.5 p-1.5 px-3 rounded-full hover:bg-[#0D0909] border transition-all cursor-pointer ${
+              showProfileMenu ? "bg-[#0D0909] border-[#FF2D2D]/50 ring-2 ring-[#FF2D2D]/20" : "border-[rgba(255,255,255,0.10)]"
             }`}
           >
             <div className="relative">
-              <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center text-white font-bold text-xs shadow-2xs ring-2 ring-card">
+              <div className="w-7 h-7 rounded-full bg-[#FF2D2D] flex items-center justify-center text-white font-extrabold text-xs shadow-[0_0_12px_rgba(255,45,45,0.4)]">
                 {initials}
               </div>
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-card" title="Active" />
+              <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#22C55E] ring-2 ring-[#080707]" title="Active" />
             </div>
 
             <div className="hidden sm:block text-left min-w-0">
-              <p className="text-xs font-bold text-foreground leading-tight truncate max-w-[130px]">
+              <p className="text-xs font-extrabold text-white leading-tight truncate max-w-[130px]">
                 {displayName}
               </p>
-              <p className="text-[10px] text-muted-foreground capitalize truncate max-w-[130px] font-medium">
+              <p className="text-[10px] text-[#A1A1AA] capitalize truncate max-w-[130px] font-medium">
                 {userRole.replace("_", " ")}
               </p>
             </div>
-            <ChevronDown size={14} className={`text-muted-foreground hidden sm:block transition-transform duration-200 ${showProfileMenu ? "rotate-180" : ""}`} />
+            <ChevronDown size={14} className={`text-[#71717A] hidden sm:block transition-transform duration-200 ${showProfileMenu ? "rotate-180" : ""}`} />
           </button>
 
           {/* Interactive Profile Dropdown */}
           {showProfileMenu && (
-            <div className="absolute right-0 mt-2 w-64 rounded-[24px] bg-card border border-border p-3 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150 space-y-3">
+            <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-[#100C0C] border border-[rgba(255,255,255,0.10)] p-3 shadow-[0_8px_35px_rgba(0,0,0,0.9)] z-50 animate-in fade-in zoom-in-95 duration-150 space-y-3">
               {/* Profile info header */}
-              <div className="p-3 rounded-[16px] bg-muted-bg/60 border border-border/80">
+              <div className="p-3 rounded-xl bg-[#0D0909] border border-[rgba(255,255,255,0.08)]">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-amber-500 flex items-center justify-center text-white font-bold text-xs shadow-sm">
+                  <div className="w-9 h-9 rounded-full bg-[#FF2D2D] flex items-center justify-center text-white font-extrabold text-xs shadow-[0_0_12px_rgba(255,45,45,0.35)]">
                     {initials}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-foreground truncate">{displayName}</p>
-                    <p className="text-[11px] text-muted-foreground truncate">{userEmail}</p>
-                    <span className="inline-block mt-1 text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-500 border border-amber-500/20">
+                    <p className="text-xs font-extrabold text-white truncate">{displayName}</p>
+                    <p className="text-[11px] text-[#A1A1AA] truncate font-mono">{userEmail}</p>
+                    <span className="inline-block mt-1.5 text-[9px] font-extrabold uppercase px-2.5 py-0.5 rounded-md bg-[#250B0B] text-[#FF2D2D] border border-[#FF2D2D]/40 tracking-wider">
                       {userRole.replace("_", " ")}
                     </span>
                   </div>
@@ -216,27 +216,27 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
                 <Link
                   href="/"
                   onClick={() => setShowProfileMenu(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-[14px] text-xs font-semibold text-foreground hover:bg-muted-bg transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-white hover:bg-[#151010] transition-colors"
                 >
-                  <Globe size={15} className="text-amber-500" />
+                  <Globe size={15} className="text-[#FF2D2D]" />
                   <span>Website Landing Page</span>
                 </Link>
 
                 <Link
                   href="/dashboard/settings"
                   onClick={() => setShowProfileMenu(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-[14px] text-xs font-semibold text-foreground hover:bg-muted-bg transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-white hover:bg-[#151010] transition-colors"
                 >
-                  <Settings size={15} className="text-amber-500" />
+                  <Settings size={15} className="text-[#FF2D2D]" />
                   <span>Account & Appearance</span>
                 </Link>
 
                 <Link
                   href="/dashboard/agency-settings"
                   onClick={() => setShowProfileMenu(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-[14px] text-xs font-semibold text-foreground hover:bg-muted-bg transition-colors"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-white hover:bg-[#151010] transition-colors"
                 >
-                  <Building2 size={15} className="text-amber-500" />
+                  <Building2 size={15} className="text-[#FF2D2D]" />
                   <span>Agency Settings</span>
                 </Link>
 
@@ -244,31 +244,31 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
                   <Link
                     href="/admin"
                     onClick={() => setShowProfileMenu(false)}
-                    className="flex items-center gap-2.5 px-3 py-2 rounded-[14px] text-xs font-semibold text-foreground hover:bg-muted-bg transition-colors"
+                    className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-white hover:bg-[#151010] transition-colors"
                   >
-                    <Shield size={15} className="text-amber-500" />
+                    <Shield size={15} className="text-[#FF2D2D]" />
                     <span>Admin Console</span>
                   </Link>
                 )}
               </div>
 
               {/* Theme Quick Switcher */}
-              <div className="pt-2 border-t border-border">
+              <div className="pt-2 border-t border-[rgba(255,255,255,0.08)]">
                 <div className="flex items-center justify-between px-3 py-1">
-                  <span className="text-[11px] font-semibold text-muted-foreground">Theme</span>
+                  <span className="text-xs font-bold text-[#71717A]">Theme</span>
                   <button
                     type="button"
                     onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-muted-bg border border-border text-[11px] font-bold text-foreground hover:border-amber-500/50 transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0D0909] border border-[rgba(255,255,255,0.12)] text-xs font-bold text-white hover:border-[#FF2D2D]/50 hover:bg-[#250B0B]/30 transition-all cursor-pointer shadow-sm"
                   >
                     {theme === "dark" ? (
                       <>
-                        <Moon size={12} className="text-amber-500" />
+                        <Moon size={12} className="text-[#FF2D2D]" />
                         <span>Dark</span>
                       </>
                     ) : (
                       <>
-                        <Sun size={12} className="text-amber-500" />
+                        <Sun size={12} className="text-[#FF2D2D]" />
                         <span>Light</span>
                       </>
                     )}
@@ -277,13 +277,13 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
               </div>
 
               {/* Sign Out Button */}
-              <div className="pt-2 border-t border-border">
+              <div className="pt-2 border-t border-[rgba(255,255,255,0.08)]">
                 <button
                   type="button"
                   onClick={handleSignOut}
-                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[14px] text-xs font-bold text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                  className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-extrabold text-[#FF2D2D] hover:bg-[#250B0B]/50 transition-colors cursor-pointer"
                 >
-                  <LogOut size={15} />
+                  <LogOut size={15} className="text-[#FF2D2D]" />
                   <span>Sign out</span>
                 </button>
               </div>

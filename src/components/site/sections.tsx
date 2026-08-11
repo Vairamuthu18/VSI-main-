@@ -85,16 +85,16 @@ export function Problem() {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-px border border-border bg-border md:grid-cols-2">
+        <div className="mt-14 grid gap-4 md:grid-cols-2">
           {problems.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.06}>
-              <div className="group h-full bg-background p-8 transition-colors hover:bg-surface/60">
+              <div className="group h-full rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#100C0C] p-8 transition-all duration-200 hover:border-[rgba(255,45,45,0.35)] hover:shadow-[0_0_25px_rgba(255,45,45,0.15)] hover:-translate-y-0.5">
                 <div className="flex items-center justify-between">
-                  <span className="label-mono text-signal">{p.tag}</span>
-                  <span className="label-mono text-muted-foreground">{p.id}</span>
+                  <span className="font-mono text-xs font-bold text-[#FF2D2D] uppercase tracking-wider">{p.tag}</span>
+                  <span className="font-mono text-xs font-semibold text-[#71717A]">{p.id}</span>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-medium tracking-tight text-white">{p.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
+                <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-white">{p.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA]">{p.body}</p>
               </div>
             </Reveal>
           ))}
@@ -161,17 +161,19 @@ export function Features() {
             A complete search intelligence engine for the AI era.
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f, i) => (
             <Reveal key={f.title} delay={(i % 4) * 0.05}>
               <motion.div
-                whileHover={{ y: -6 }}
+                whileHover={{ y: -4 }}
                 transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                className="group h-full rounded-md border border-border bg-surface/40 p-6 transition-colors hover:border-signal/50"
+                className="group h-full rounded-xl border border-[rgba(255,255,255,0.08)] bg-[#100C0C] p-6 transition-all duration-200 hover:border-[rgba(255,45,45,0.35)] hover:shadow-[0_0_20px_rgba(255,45,45,0.15)]"
               >
-                <f.icon className="h-5 w-5 text-signal" strokeWidth={1.5} />
-                <h3 className="mt-5 font-display text-lg font-medium tracking-tight text-white">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+                <div className="w-10 h-10 rounded-lg bg-[#250B0B] border border-[#FF2D2D]/30 flex items-center justify-center mb-5 text-[#FF2D2D] group-hover:scale-105 transition-transform">
+                  <f.icon className="h-5 w-5" strokeWidth={1.75} />
+                </div>
+                <h3 className="font-display text-lg font-bold tracking-tight text-white">{f.title}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1AA]">{f.body}</p>
               </motion.div>
             </Reveal>
           ))}
@@ -513,47 +515,48 @@ export function Pricing() {
             Plans that scale with your answer coverage.
           </h2>
         </Reveal>
-        <div className="mt-14 grid gap-4 lg:grid-cols-3">
+        <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {plans.map((p, i) => (
             <Reveal key={p.name} delay={i * 0.07}>
               <motion.div
-                whileHover={{ y: -8 }}
+                whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 240, damping: 22 }}
-                className="relative h-full rounded-md border bg-surface/50 p-8"
-                style={
+                className={`relative flex flex-col justify-between h-full rounded-2xl bg-[#100C0C] p-8 border transition-all duration-200 ${
                   p.featured
-                    ? { borderColor: "var(--signal)", boxShadow: "var(--glow-signal)" }
-                    : { borderColor: "var(--border)" }
-                }
+                    ? "border-[#FF2D2D] shadow-[0_0_35px_rgba(255,45,45,0.25)]"
+                    : "border-[rgba(255,255,255,0.08)] hover:border-[rgba(255,45,45,0.35)]"
+                }`}
               >
                 {p.featured && (
-                  <span className="absolute -top-2.5 left-8 bg-primary px-2 py-0.5 label-mono text-primary-foreground">
+                  <span className="absolute -top-3 left-8 bg-[#FF2D2D] px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider text-white shadow-[0_0_10px_#FF2D2D]">
                     Most popular
                   </span>
                 )}
-                <p className="label-mono text-muted-foreground">{p.name}</p>
-                <p className="mt-4 font-display text-4xl font-semibold tracking-tight text-white">
-                  {p.price}
-                  {p.price !== "Custom" && (
-                    <span className="text-sm font-normal text-muted-foreground"> /mo</span>
-                  )}
-                </p>
-                <p className="mt-3 text-sm text-muted-foreground">{p.blurb}</p>
-                <ul className="mt-7 space-y-3">
-                  {p.items.map((it) => (
-                    <li key={it} className="flex gap-3 text-sm text-foreground/85">
-                      <span className="signal-text">✓</span>
-                      {it}
-                    </li>
-                  ))}
-                </ul>
+                <div>
+                  <p className="font-mono text-xs font-bold uppercase text-[#71717A] tracking-wider">{p.name}</p>
+                  <p className="mt-4 font-display text-4xl font-extrabold tracking-tight text-white">
+                    {p.price}
+                    {p.price !== "Custom" && (
+                      <span className="text-sm font-medium text-[#A1A1AA]"> /mo</span>
+                    )}
+                  </p>
+                  <p className="mt-3 text-sm text-[#A1A1AA]">{p.blurb}</p>
+                  <ul className="mt-7 space-y-3">
+                    {p.items.map((it) => (
+                      <li key={it} className="flex gap-3 text-sm text-white/90 font-medium">
+                        <span className="text-[#FF2D2D] font-bold">✓</span>
+                        {it}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <Link
                   href={p.price === "Custom" ? "#demo" : "/auth/login"}
-                  className={
+                  className={`mt-8 block w-full py-3.5 rounded-lg text-center text-sm font-semibold transition-all duration-200 ${
                     p.featured
-                      ? "mt-8 block rounded-sm bg-primary px-5 py-3 text-center text-sm font-medium text-primary-foreground"
-                      : "mt-8 block rounded-sm border border-border px-5 py-3 text-center text-sm font-medium transition-colors hover:border-signal/60 text-white"
-                  }
+                      ? "bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white shadow-[0_0_20px_rgba(255,45,45,0.35)] hover:shadow-[0_0_30px_rgba(255,45,45,0.55)]"
+                      : "border border-[rgba(255,255,255,0.12)] hover:border-[#FF2D2D] bg-[#151010] hover:bg-[#FF2D2D] text-white"
+                  }`}
                 >
                   {p.price === "Custom" ? "Talk to sales" : "Start free trial"}
                 </Link>

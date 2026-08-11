@@ -236,26 +236,26 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
           height: isMinimized ? "52px" : "auto",
         }}
         exit={{ opacity: 0, y: 50, scale: 0.95 }}
-        className="fixed bottom-0 right-4 sm:right-12 z-50 w-full max-w-[680px] bg-white dark:bg-[#1E1E23] border border-slate-200 dark:border-border/80 rounded-t-[20px] shadow-2xl flex flex-col overflow-hidden text-slate-900 dark:text-foreground"
+        className="fixed bottom-0 right-4 sm:right-12 z-50 w-full max-w-[680px] bg-[#100C0C] border border-[rgba(255,255,255,0.12)] rounded-t-2xl shadow-[0_8px_35px_rgba(0,0,0,0.9)] flex flex-col overflow-hidden text-white font-sans"
         style={{ maxHeight: isMinimized ? "52px" : "85vh" }}
       >
         {/* Header */}
         <div
-          className="flex items-center justify-between px-4 py-3 bg-slate-100 dark:bg-[#121217] border-b border-slate-200 dark:border-border/60 cursor-pointer select-none"
+          className="flex items-center justify-between px-5 py-3 bg-[#0D0909] border-b border-[rgba(255,255,255,0.08)] cursor-pointer select-none"
           onClick={() => setIsMinimized(!isMinimized)}
         >
-          <div className="flex items-center gap-3 font-bold text-sm text-foreground">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FF6B00]" />
+          <div className="flex items-center gap-3 font-extrabold text-xs tracking-wider uppercase text-white">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF2D2D] shadow-[0_0_10px_rgba(255,45,45,0.5)]" />
             <span>{draftId ? "Edit Draft" : "New Message"}</span>
 
             {/* Auto Save Status Indicator */}
             {saveStatus === "saving" && (
-              <span className="flex items-center gap-1 text-xs text-amber-500 font-medium px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20">
+              <span className="flex items-center gap-1 text-[11px] text-amber-400 font-bold px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/30">
                 <Loader2 size={12} className="animate-spin" /> Saving...
               </span>
             )}
             {saveStatus === "saved" && (
-              <span className="flex items-center gap-1 text-xs text-emerald-500 font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+              <span className="flex items-center gap-1 text-[11px] text-[#22C55E] font-bold px-2.5 py-0.5 rounded-full bg-[#22C55E]/10 border border-[#22C55E]/30 font-mono">
                 <Check size={12} /> Saved {lastSavedTimeStr ? `at ${lastSavedTimeStr}` : ''}
               </span>
             )}
@@ -267,7 +267,7 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                 e.stopPropagation();
                 setIsMinimized(!isMinimized);
               }}
-              className="p-1.5 hover:bg-slate-200 dark:hover:bg-card rounded-lg transition-colors text-muted-foreground hover:text-foreground"
+              className="p-1.5 hover:bg-[#151010] rounded-lg transition-colors text-[#71717A] hover:text-white cursor-pointer"
               title={isMinimized ? "Expand" : "Minimize"}
             >
               {isMinimized ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
@@ -277,7 +277,7 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                 e.stopPropagation();
                 handleCloseSave();
               }}
-              className="p-1.5 hover:bg-rose-500/10 rounded-lg hover:text-rose-500 transition-colors text-muted-foreground"
+              className="p-1.5 hover:bg-rose-500/10 rounded-lg hover:text-rose-400 transition-colors text-[#71717A] cursor-pointer"
               title="Close & Save Draft"
             >
               <X size={16} />
@@ -287,16 +287,16 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
 
         {/* Form Body */}
         {!isMinimized && (
-          <div className="flex flex-col flex-1 overflow-y-auto bg-white dark:bg-[#1E1E23]">
+          <div className="flex flex-col flex-1 overflow-y-auto bg-[#100C0C]">
             {/* Priority & Recipient To Field */}
-            <div className="border-b border-slate-100 dark:border-border/40 px-4 py-3">
+            <div className="border-b border-[rgba(255,255,255,0.08)] px-5 py-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-muted-foreground text-sm font-semibold w-16">To</span>
+                <span className="text-[#71717A] text-xs font-bold uppercase tracking-wider w-16">To</span>
                 <input
                   type="text"
                   value={to}
                   onChange={(e) => handleContentChange("to", e.target.value)}
-                  className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground/60 font-medium"
+                  className="flex-1 bg-transparent outline-none text-xs text-white placeholder:text-[#71717A] font-medium"
                   placeholder="recipient@example.com"
                 />
 
@@ -307,44 +307,44 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                     setPriority(e.target.value as MessagePriority);
                     triggerAutoSave();
                   }}
-                  className="text-xs bg-slate-100 dark:bg-card border border-slate-200 dark:border-border rounded-lg px-2 py-1 outline-none text-foreground font-semibold cursor-pointer"
+                  className="text-xs bg-[#0E0A0A] border border-[rgba(255,255,255,0.12)] rounded-lg px-2.5 py-1 outline-none text-white font-bold cursor-pointer focus:border-[#FF2D2D]"
                 >
-                  <option value="normal">Normal Priority</option>
-                  <option value="high">High Priority</option>
-                  <option value="low">Low Priority</option>
+                  <option value="normal" className="bg-[#100C0C]">Normal Priority</option>
+                  <option value="high" className="bg-[#100C0C]">High Priority</option>
+                  <option value="low" className="bg-[#100C0C]">Low Priority</option>
                 </select>
 
                 <button
                   type="button"
                   onClick={() => setShowCcBcc(!showCcBcc)}
-                  className="text-xs font-semibold text-[#FF6B00] hover:underline ml-1"
+                  className="text-xs font-bold text-[#FF2D2D] hover:underline ml-1 cursor-pointer"
                 >
                   {showCcBcc ? "Hide Cc/Bcc" : "Cc/Bcc"}
                 </button>
               </div>
-              {errors.to && <p className="text-xs text-rose-500 font-semibold mt-1 pl-16">{errors.to}</p>}
+              {errors.to && <p className="text-xs text-rose-400 font-bold mt-1 pl-16">{errors.to}</p>}
             </div>
 
             {/* Optional Cc / Bcc */}
             {showCcBcc && (
               <>
-                <div className="flex items-center border-b border-slate-100 dark:border-border/40 px-4 py-2.5">
-                  <span className="text-muted-foreground text-sm font-semibold w-16">Cc</span>
+                <div className="flex items-center border-b border-[rgba(255,255,255,0.08)] px-5 py-2.5">
+                  <span className="text-[#71717A] text-xs font-bold uppercase tracking-wider w-16">Cc</span>
                   <input
                     type="text"
                     value={cc}
                     onChange={(e) => handleContentChange("cc", e.target.value)}
-                    className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground/60"
+                    className="flex-1 bg-transparent outline-none text-xs text-white placeholder:text-[#71717A]"
                     placeholder="cc@example.com"
                   />
                 </div>
-                <div className="flex items-center border-b border-slate-100 dark:border-border/40 px-4 py-2.5">
-                  <span className="text-muted-foreground text-sm font-semibold w-16">Bcc</span>
+                <div className="flex items-center border-b border-[rgba(255,255,255,0.08)] px-5 py-2.5">
+                  <span className="text-[#71717A] text-xs font-bold uppercase tracking-wider w-16">Bcc</span>
                   <input
                     type="text"
                     value={bcc}
                     onChange={(e) => handleContentChange("bcc", e.target.value)}
-                    className="flex-1 bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground/60"
+                    className="flex-1 bg-transparent outline-none text-xs text-white placeholder:text-[#71717A]"
                     placeholder="bcc@example.com"
                   />
                 </div>
@@ -352,38 +352,38 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
             )}
 
             {/* Subject Field */}
-            <div className="border-b border-slate-100 dark:border-border/40 px-4 py-3">
+            <div className="border-b border-[rgba(255,255,255,0.08)] px-5 py-3">
               <div className="flex items-center">
-                <span className="text-muted-foreground text-sm font-semibold w-16">Subject</span>
+                <span className="text-[#71717A] text-xs font-bold uppercase tracking-wider w-16">Subject</span>
                 <input
                   type="text"
                   value={subject}
                   onChange={(e) => handleContentChange("subject", e.target.value)}
-                  className="flex-1 bg-transparent outline-none text-sm font-semibold text-foreground placeholder:text-muted-foreground/60"
+                  className="flex-1 bg-transparent outline-none text-xs font-bold text-white placeholder:text-[#71717A]"
                   placeholder="Subject"
                 />
               </div>
-              {errors.subject && <p className="text-xs text-rose-500 font-semibold mt-1 pl-16">{errors.subject}</p>}
+              {errors.subject && <p className="text-xs text-rose-400 font-bold mt-1 pl-16">{errors.subject}</p>}
             </div>
 
             {/* Message Body Textarea */}
-            <div className="flex-1 flex flex-col p-4 min-h-[260px]">
+            <div className="flex-1 flex flex-col p-5 min-h-[260px]">
               <textarea
                 value={body}
                 onChange={(e) => handleContentChange("body", e.target.value)}
-                className="flex-1 min-h-[240px] bg-transparent outline-none text-sm text-foreground placeholder:text-muted-foreground/60 resize-none leading-relaxed"
+                className="flex-1 min-h-[240px] bg-transparent outline-none text-xs sm:text-sm text-white placeholder:text-[#71717A] resize-none leading-relaxed font-medium"
                 placeholder="Write your message..."
               />
-              {errors.body && <p className="text-xs text-rose-500 font-semibold mt-1">{errors.body}</p>}
+              {errors.body && <p className="text-xs text-rose-400 font-bold mt-1">{errors.body}</p>}
             </div>
 
             {/* Attached Files List */}
             {attachedFiles.length > 0 && (
-              <div className="px-4 py-2 bg-slate-50 dark:bg-muted/30 border-t border-slate-100 dark:border-border/40 flex flex-wrap gap-2">
+              <div className="px-5 py-2.5 bg-[#0D0909] border-t border-[rgba(255,255,255,0.08)] flex flex-wrap gap-2">
                 {attachedFiles.map((att) => (
                   <span
                     key={att.id}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-card border border-slate-200 dark:border-border text-xs text-foreground font-medium"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#100C0C] border border-[rgba(255,255,255,0.10)] text-xs text-white font-mono"
                   >
                     📎 {att.name} ({att.size})
                     <button
@@ -391,7 +391,7 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                         setAttachedFiles((prev) => prev.filter((a) => a.id !== att.id));
                         triggerAutoSave();
                       }}
-                      className="ml-1 text-muted-foreground hover:text-rose-500 font-bold"
+                      className="ml-1 text-[#71717A] hover:text-rose-400 font-bold cursor-pointer"
                     >
                       ✕
                     </button>
@@ -401,12 +401,12 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
             )}
 
             {/* Formatting Toolbar & Action Footer */}
-            <div className="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-100 dark:bg-[#121217] border-t border-slate-200 dark:border-border/60">
-              <div className="flex items-center gap-1 text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-[#0D0909] border-t border-[rgba(255,255,255,0.08)]">
+              <div className="flex items-center gap-1 text-[#71717A]">
                 <button
                   type="button"
                   onClick={() => applyFormat("bold")}
-                  className="p-2 hover:bg-white dark:hover:bg-card hover:text-foreground rounded-lg transition-colors"
+                  className="p-2 hover:bg-[#151010] hover:text-white rounded-lg transition-colors cursor-pointer"
                   title="Bold"
                 >
                   <Bold size={16} />
@@ -414,7 +414,7 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                 <button
                   type="button"
                   onClick={() => applyFormat("italic")}
-                  className="p-2 hover:bg-white dark:hover:bg-card hover:text-foreground rounded-lg transition-colors"
+                  className="p-2 hover:bg-[#151010] hover:text-white rounded-lg transition-colors cursor-pointer"
                   title="Italic"
                 >
                   <Italic size={16} />
@@ -422,7 +422,7 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                 <button
                   type="button"
                   onClick={() => applyFormat("underline")}
-                  className="p-2 hover:bg-white dark:hover:bg-card hover:text-foreground rounded-lg transition-colors"
+                  className="p-2 hover:bg-[#151010] hover:text-white rounded-lg transition-colors cursor-pointer"
                   title="Underline"
                 >
                   <Underline size={16} />
@@ -430,22 +430,22 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                 <button
                   type="button"
                   onClick={() => applyFormat("list")}
-                  className="p-2 hover:bg-white dark:hover:bg-card hover:text-foreground rounded-lg transition-colors"
+                  className="p-2 hover:bg-[#151010] hover:text-white rounded-lg transition-colors cursor-pointer"
                   title="Bullet List"
                 >
                   <List size={16} />
                 </button>
 
-                <div className="w-px h-4 bg-slate-300 dark:bg-border/60 mx-1" />
+                <div className="w-px h-4 bg-[rgba(255,255,255,0.10)] mx-1" />
 
-                <label className="p-2 hover:bg-white dark:hover:bg-card hover:text-foreground rounded-lg transition-colors cursor-pointer" title="Attach File">
+                <label className="p-2 hover:bg-[#151010] hover:text-white rounded-lg transition-colors cursor-pointer" title="Attach File">
                   <Paperclip size={16} />
                   <input type="file" onChange={handleFileUpload} className="hidden" />
                 </label>
                 <button
                   type="button"
                   onClick={() => applyFormat("link")}
-                  className="p-2 hover:bg-white dark:hover:bg-card hover:text-foreground rounded-lg transition-colors"
+                  className="p-2 hover:bg-[#151010] hover:text-white rounded-lg transition-colors cursor-pointer"
                   title="Insert Link"
                 >
                   <LinkIcon size={16} />
@@ -457,7 +457,7 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                 <button
                   type="button"
                   onClick={handleDiscard}
-                  className="px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-rose-500 hover:bg-rose-500/10 rounded-full transition-colors flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold text-[#71717A] hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer"
                   title="Discard draft"
                 >
                   <Trash2 size={15} /> Discard
@@ -465,7 +465,7 @@ export default function ComposeModal({ isOpen, onClose, replyTo, draftData }: Co
                 <button
                   type="button"
                   onClick={handleSend}
-                  className="flex items-center gap-2 px-6 py-2.5 bg-[#FF6B00] hover:bg-[#e05e00] text-white font-bold text-sm rounded-full transition-all shadow-md shadow-[#FF6B00]/20 hover:scale-[1.02]"
+                  className="flex items-center gap-2 px-6 py-2.5 bg-[#FF2D2D] hover:bg-[#FF3B3B] text-white font-bold text-xs rounded-lg transition-all shadow-[0_0_20px_rgba(255,45,45,0.35)] hover:shadow-[0_0_30px_rgba(255,45,45,0.55)] cursor-pointer"
                 >
                   <Send size={15} />
                   Send
