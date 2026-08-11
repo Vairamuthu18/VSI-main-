@@ -461,20 +461,22 @@ export default function LoginPage() {
         .lp-logo-img-wrap {
           width: 44px;
           height: 44px;
-          border-radius: 12px;
-          background: rgba(220, 38, 38, 0.1);
-          border: 1px solid rgba(220, 38, 38, 0.25);
+          border-radius: 50%;
+          background: #ffffff;
+          border: 1px solid rgba(251, 191, 36, 0.4);
           display: flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
           overflow: hidden;
-          box-shadow: 0 0 16px rgba(220, 38, 38, 0.15);
+          padding: 2px;
+          box-shadow: 0 0 16px rgba(234, 179, 8, 0.35);
         }
         .lp-logo-img {
-          width: 32px;
-          height: 32px;
-          object-fit: contain;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 50%;
         }
         .lp-logo-text {
           display: flex;
@@ -1067,15 +1069,12 @@ export default function LoginPage() {
             <div className="lp-logo">
               <div className="lp-logo-img-wrap">
                 <Image
-                  src="/vg-logo.png"
+                  src="/assets/vg-logo.png"
                   alt="VSI ValGrow logo"
-                  width={32}
-                  height={32}
+                  width={40}
+                  height={40}
                   className="lp-logo-img"
                   priority
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = "none";
-                  }}
                 />
               </div>
               <div className="lp-logo-text">
