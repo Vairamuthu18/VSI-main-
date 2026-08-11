@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { 
-  Search, Bell, Mail, Command, Sun, Moon, User, LogOut, Settings, ChevronDown, Building2, Shield 
+  Search, Bell, Mail, Command, Sun, Moon, User, LogOut, Settings, ChevronDown, Building2, Shield, Globe 
 } from "lucide-react";
 import { useTheme } from "@/components/ThemeProvider";
 import { useMessages } from "@/contexts/MessagesContext";
@@ -213,6 +213,15 @@ export default function Topbar({ userEmail, userRole, agencyName }: TopbarProps)
 
               {/* Navigation Menu Options */}
               <div className="space-y-1">
+                <Link
+                  href="/"
+                  onClick={() => setShowProfileMenu(false)}
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-[14px] text-xs font-semibold text-foreground hover:bg-muted-bg transition-colors"
+                >
+                  <Globe size={15} className="text-amber-500" />
+                  <span>Website Landing Page</span>
+                </Link>
+
                 <Link
                   href="/dashboard/settings"
                   onClick={() => setShowProfileMenu(false)}

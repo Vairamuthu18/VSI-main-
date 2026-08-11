@@ -2,20 +2,22 @@
 
 @layer base {
   :root {
-    --background: #F5F5F3;
-    --surface: #FFFFFF;
-    --foreground: #1F1F1F;
+    --background: oklch(0.14 0.004 20);
+    --foreground: oklch(0.96 0.002 20);
+    --surface: oklch(0.175 0.005 20);
+    --surface-2: oklch(0.21 0.006 20);
     --dark: #181818;
     --dark-secondary: #3B3B3B;
 
-    --card-bg: #FFFFFF;
-    --card-border: #E8E8E8;
-    --card-hover-border: #D1D5DB;
-    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+    --card-bg: oklch(0.175 0.005 20);
+    --card-border: oklch(1 0 0 / 10%);
+    --card-hover-border: oklch(1 0 0 / 20%);
+    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     
-    --primary: #F9733D;
-    --primary-light: #FF8A5B;
-    --primary-foreground: #FFFFFF;
+    --primary: oklch(0.585 0.216 26.5);
+    --primary-light: oklch(0.66 0.222 27.5);
+    --primary-foreground: oklch(0.98 0.005 20);
+    --signal: oklch(0.66 0.222 27.5);
     
     --success: #22C55E;
     --warning: #F59E0B;
@@ -26,30 +28,34 @@
     --chart-orange: #F9733D;
     --chart-black: #181818;
     
-    --muted-bg: #FAFAFA;
-    --muted-foreground: #6B7280;
+    --muted-bg: oklch(0.22 0.005 20);
+    --muted-foreground: oklch(0.66 0.008 20);
     
-    --border: #E8E8E8;
+    --border: oklch(1 0 0 / 10%);
     
-    --radius: 20px;
+    --radius: 0.25rem;
     --radius-button: 999px;
+
+    --glow-signal: 0 0 0 1px oklch(0.585 0.216 26.5 / 0.35), 0 20px 60px -20px oklch(0.585 0.216 26.5 / 0.45);
+    --shadow-panel: 0 30px 80px -40px oklch(0 0 0 / 0.9);
+    --gradient-signal: linear-gradient(100deg, oklch(0.66 0.222 27.5), oklch(0.5 0.15 20));
   }
 
   .dark {
-    --background: #121214;
-    --surface: #1A1A1E;
-    --foreground: #F3F4F6;
+    --background: oklch(0.14 0.004 20);
+    --surface: oklch(0.175 0.005 20);
+    --foreground: oklch(0.96 0.002 20);
     --dark: #FFFFFF;
     --dark-secondary: #9CA3AF;
 
-    --card-bg: #1A1A1E;
-    --card-border: #2D2D35;
-    --card-hover-border: #3D3D48;
+    --card-bg: oklch(0.175 0.005 20);
+    --card-border: oklch(1 0 0 / 10%);
+    --card-hover-border: oklch(1 0 0 / 20%);
     --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
     
-    --primary: #FF4500;
-    --primary-light: #FF5500;
-    --primary-foreground: #FFFFFF;
+    --primary: oklch(0.585 0.216 26.5);
+    --primary-light: oklch(0.66 0.222 27.5);
+    --primary-foreground: oklch(0.98 0.005 20);
     
     --success: #22C55E;
     --warning: #F59E0B;
@@ -60,16 +66,17 @@
     --chart-orange: #FF4500;
     --chart-black: #F3F4F6;
     
-    --muted-bg: #24242A;
-    --muted-foreground: #9CA3AF;
+    --muted-bg: oklch(0.22 0.005 20);
+    --muted-foreground: oklch(0.66 0.008 20);
     
-    --border: #2D2D35;
+    --border: oklch(1 0 0 / 10%);
   }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
   --color-dark: var(--dark);
   --color-dark-secondary: var(--dark-secondary);
@@ -78,6 +85,7 @@
   --color-primary: var(--primary);
   --color-primary-light: var(--primary-light);
   --color-primary-foreground: var(--primary-foreground);
+  --color-signal: var(--signal);
   --color-muted-bg: var(--muted-bg);
   --color-muted-foreground: var(--muted-foreground);
   --color-success: var(--success);
@@ -90,9 +98,10 @@
   --color-chart-orange: var(--chart-orange);
   --color-chart-black: var(--chart-black);
   
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-heading: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Archivo", var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Archivo", var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-heading: "Archivo", var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {

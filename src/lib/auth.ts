@@ -58,15 +58,16 @@ function mockSession(): SessionContext {
  * Returns null if not signed in.
  */
 export async function getSession(): Promise<SessionContext | null> {
-  // BYPASSED FOR NOW
-  return mockSession();
-  // When running with dummy credentials, skip Supabase entirely.
-  // if (isDummySupabase()) return mockSession();
-
   const supabase = await createClient();
-
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return null;
+
+  if (!user) {
+    if (isDummySupabase()) {
+      return mockSession();
+    }
+    return null;
+  }
+
 
   // Core profile shape — independent of optional disable columns. Always
   // succeeds against any supported schema version, so a signed-in user is

@@ -60,16 +60,6 @@ const nextConfig: NextConfig = {
     },
   ],
 
-  // Redirect root URL directly to /dashboard
-  async redirects() {
-    return [
-      {
-        source: "/",
-        destination: "/dashboard",
-        permanent: false,
-      },
-    ];
-  },
 };
 
 export default nextConfig;

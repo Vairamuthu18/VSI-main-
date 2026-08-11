@@ -88,8 +88,14 @@ export default function Sidebar({
       {/* 1. Brand Header */}
       <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-border/80 bg-card shrink-0 z-10">
         <Link href="/dashboard" className="flex items-center gap-3 min-w-0 group">
-          <div className="relative flex-shrink-0 p-1.5 rounded-[20px] bg-primary/10 border border-primary/20 text-primary">
-            <Image src="/logo.png" alt="SearchIntel" width={26} height={26} className="shrink-0 rounded-md" />
+          <div className="w-9 h-9 rounded-full bg-[#180808] flex items-center justify-center shrink-0 border border-red-900/60 shadow-[0_0_12px_rgba(239,68,68,0.25)] overflow-hidden p-0.5">
+            <Image
+              src="/assets/vg-logo.png"
+              alt="SearchIntel"
+              width={32}
+              height={32}
+              className="w-full h-full object-cover rounded-full mix-blend-screen"
+            />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
@@ -101,7 +107,7 @@ export default function Sidebar({
               </span>
             </div>
             <p className="mt-1 text-[10px] font-medium text-muted-foreground uppercase tracking-wider truncate leading-none">
-              AI Search Intelligence
+              AI SEARCH INTELLIGENCE
             </p>
           </div>
         </Link>
@@ -273,7 +279,15 @@ export default function Sidebar({
           >
             <Menu size={18} />
           </button>
-          <Image src="/logo.png" alt="SearchIntel" width={24} height={24} className="rounded" />
+          <div className="w-7 h-7 rounded-full bg-[#180808] flex items-center justify-center shrink-0 border border-red-900/60 shadow-[0_0_8px_rgba(239,68,68,0.25)] overflow-hidden p-0.5">
+            <Image
+              src="/assets/vg-logo.png"
+              alt="SearchIntel"
+              width={24}
+              height={24}
+              className="w-full h-full object-cover rounded-full mix-blend-screen"
+            />
+          </div>
           <p className="text-sm font-bold text-foreground tracking-tight">SearchIntel</p>
         </div>
         <p className="text-xs font-medium text-muted-foreground truncate max-w-[40%]">{agencyName}</p>

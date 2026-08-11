@@ -23,11 +23,6 @@ export async function middleware(request: NextRequest) {
     return response;
   }
 
-  // Redirect root to dashboard for authenticated users
-  if (pathname === "/") {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
-  }
-
   // if (!process.env.NEXT_PUBLIC_SUPABASE_URL?.startsWith("https://")) {
   //   throw new Error("Invalid Supabase URL");
   // }
